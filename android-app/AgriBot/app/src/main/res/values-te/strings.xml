@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">అగ్రిబాట్</string>
+    <string name="app_tagline">మీ పొలం. మీ భాష. మీ హెచ్చరికలు.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">రైతు లాగిన్</string>
+    <string name="login_subtitle">మీ వ్యవసాయ ఖాతాతో లాగిన్ అవ్వండి</string>
+    <string name="login_username_label">ఇమెయిల్ లేదా ఫోన్ నంబర్</string>
+    <string name="login_username_hint">నమోదైన ఫోన్ లేదా ఇమెయిల్ నమోదు చేయండి</string>
+    <string name="login_password_label">పాస్‌వర్డ్</string>
+    <string name="login_password_hint">మీ పాస్‌వర్డ్ నమోదు చేయండి</string>
+    <string name="login_select_language">మీ భాషను ఎంచుకోండి</string>
+    <string name="login_button">లాగిన్</string>
+    <string name="login_loading">లాగిన్ అవుతోంది…</string>
+    <string name="login_error_empty">దయచేసి ఫోన్ నంబర్ మరియు పాస్‌వర్డ్ నమోదు చేయండి.</string>
+    <string name="login_error_invalid">ఫోన్ నంబర్ లేదా పాస్‌వర్డ్ తప్పుగా ఉంది. దయచేసి మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="login_error_network">ఇంటర్నెట్ కనెక్షన్ లేదు. లాగిన్ కావడానికి ఇంటర్నెట్ ఆన్ చేయండి.</string>
+    <string name="login_error_server">సర్వర్ కనెక్షన్ తిరస్కరించబడింది. సర్వర్ నడుస్తుందో లేదో చూడండి.</string>
+    <string name="login_error_timeout">సర్వర్ స్పందనకు సమయం ముగిసింది. మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="login_error_bad_request">తప్పు అభ్యర్థన (400). మీ ఫోన్ లేదా ఇమెయిల్ సరిచూడండి.</string>
+    <string name="login_error_forbidden">అనుమతి నిరాకరించబడింది (403). కస్టమర్ కేర్‌ను సంప్రదించండి.</string>
+    <string name="login_error_not_found">లాగిన్ చిరునామా కనబడలేదు (404). సర్వర్ URL చూడండి.</string>
+    <string name="login_error_validation">వివరాల ధృవీకరణ విఫలమైంది (422). వివరాలను సరిగ్గా నమోదు చేయండి.</string>
+    <string name="login_error_backend">సర్వర్ లోపం (500). కొద్దిసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="login_error_json_parse">సర్వర్ సమాధానం చదవడం వీలుకాలేదు. API సరిపోలిక చూడండి.</string>
+    <string name="login_error_inactive">మీ ఖాతా యాక్టివ్‌గా లేదు. కస్టమర్ కేర్‌కు కాల్ చేయండి.</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_greeting">నమస్కారం, రైతు సోదరా</string>
+    <string name="dashboard_greeting_named">నమస్కారం, %1$s</string>
+    <string name="dashboard_active_alerts_count">%1$d ముఖ్య హెచ్చరికలు</string>
+    <string name="dashboard_no_active_alerts">అంతా బాగుంది. ప్రస్తుతం హెచ్చరికలు లేవు.</string>
+    <string name="dashboard_no_alerts_sub">కొత్త వ్యవసాయ సూచన వచ్చినప్పుడు అగ్రిబాట్ స్వయంగా మాటల ద్వారా తెలియజేస్తుంది.</string>
+    <string name="dashboard_offline_banner">ఫోన్ ఆఫ్‌లైన్‌లో ఉంది. సేవ్ చేసిన హెచ్చరికలు చూపిస్తున్నాము. నెట్‌వర్క్ వచ్చినప్పుడు అప్‌డేట్ అవుతుంది.</string>
+    <string name="dashboard_session_expired">లాగిన్ సమయం ముగిసింది. దయచేసి మళ్ళీ లాగిన్ అవ్వండి.</string>
+    <string name="dashboard_logout">బయటకు వెళ్ళు</string>
+    <string name="dashboard_refresh">రిఫ్రెష్</string>
+    <string name="dashboard_pending_sync">ఆఫ్‌లైన్‌లో సేవ్ అయింది · సింక్ అవుతుంది</string>
+    <string name="dashboard_acknowledged_badge">విన్నాను</string>
+    <string name="dashboard_ack_button">విన్నాను</string>
+    <string name="dashboard_listen_button">మళ్ళీ వినండి</string>
+    <string name="dashboard_crop_field_label">%1$s · %2$s</string>
+    <string name="dashboard_crop_only_label">పంట: %1$s</string>
+    <string name="dashboard_field_only_label">పొలం: %1$s</string>
+
+    <!-- TTS Status & Permissions -->
+    <string name="tts_missing_banner">ఈ ఫోన్‌లో %1$s వాయిస్ ప్యాక్ లేదు. హెచ్చరికలు స్క్రీన్‌పై కనిపిస్తాయి.</string>
+    <string name="tts_install_button">వాయిస్ వేయండి</string>
+    <string name="notification_permission_banner">అగ్రిబాట్ హెచ్చరికలు వెంటనే రావడానికి అనుమతి ఇవ్వండి.</string>
+    <string name="notification_allow_button">అనుమతి ఇవ్వు</string>
+
+    <!-- Contact Actions -->
+    <string name="contact_customer_care">కస్టమర్ కేర్</string>
+    <string name="contact_immediate_help">తక్షణ సహాయం</string>
+    <string name="contact_unavailable">నంబర్ అందుబాటులో లేదు</string>
+    <string name="contact_dialer_error">ఈ ఫోన్‌లో కాల్ చేసే యాప్ దొరకలేదు.</string>
+
+    <!-- Automatic Backend Discovery & Reconnection -->
+    <string name="conn_searching">వై-ఫైలో వ్యవసాయ సర్వర్ కోసం వెతుకుతోంది…</string>
+    <string name="conn_server_found">సర్వర్ దొరికింది. కనెక్షన్ తనిఖీ చేస్తోంది…</string>
+    <string name="conn_connecting">సర్వర్‌కు కనెక్ట్ అవుతోంది…</string>
+    <string name="conn_connected">వ్యవసాయ సర్వర్‌కు కనెక్ట్ అయింది</string>
+    <string name="conn_reconnecting">నెట్‌వర్క్ మారింది. మళ్ళీ సర్వర్‌కు కనెక్ట్ అవుతోంది…</string>
+    <string name="conn_unavailable_no_wifi">వై-ఫై లేదా నెట్‌వర్క్ కనెక్షన్ లేదు. కంప్యూటర్ ఉన్న అదే వై-ఫైకి కనెక్ట్ చేయండి.</string>
+    <string name="conn_unavailable_not_found">ఈ వై-ఫైలో సర్వర్ కనిపించలేదు. కంప్యూటర్‌లో start_agribot_backend.bat నడుస్తుందో లేదో చూడండి.</string>
+    <string name="conn_unavailable_blocked">సర్వర్ దొరికింది కానీ పోర్ట్ 3001 బ్లాక్ చేయబడింది. విండోస్ ఫైర్‌వాల్ లేదా రౌటర్ సెట్టింగ్ చూడండి.</string>
+    <string name="conn_unavailable_mismatch">ఈ నెట్‌వర్క్‌లో సరిపోయే అగ్రిబాట్ సర్వర్ కనిపించలేదు.</string>
+    <string name="conn_retry_button">మళ్ళీ వెతుకు</string>
+    <string name="conn_manual_toggle">సమస్య పరిష్కారం: సర్వర్ URL నమోదు చేయండి</string>
+    <string name="conn_manual_hint">ఉదా: http://192.168.1.5:3001</string>
+    <string name="conn_manual_connect">కనెక్ట్</string>
+    <string name="conn_manual_invalid">దయచేసి సరైన http/https చిరునామా నమోదు చేయండి.</string>
+
+    <!-- Priority Labels -->
+    <string name="priority_critical">అత్యవసర ఆపు</string>
+    <string name="priority_warning">హెచ్చరిక</string>
+    <string name="priority_advisory">మంచి సమయం</string>
+    <string name="priority_info">సమాచారం</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_critical_name">అత్యవసర వ్యవసాయ హెచ్చరికలు</string>
+    <string name="channel_critical_desc">పంట కోత నిషేధం మరియు అత్యవసర హెచ్చరికలు</string>
+    <string name="channel_warning_name">వాతావరణం మరియు పిచికారీ హెచ్చరికలు</string>
+    <string name="channel_warning_desc">వర్షం, గాలి మరియు మందు పిచికారీ సూచనలు</string>
+    <string name="channel_advisory_name">వ్యవసాయ సలహాలు మరియు రిపోర్టులు</string>
+    <string name="channel_advisory_desc">కోత సమయం, మట్టి పరీక్ష మరియు ల్యాబ్ రిపోర్టులు</string>
+
+    <!-- 16 Agricultural Alerts: Titles -->
+    <string name="alert_title_spraying_suitable">పిచికారీకి అనుకూలమైన సమయం</string>
+    <string name="alert_title_avoid_spraying">ఇప్పుడు పిచికారీ చేయవద్దు</string>
+    <string name="alert_title_heavy_rainfall">భారీ వర్షం హెచ్చరిక</string>
+    <string name="alert_title_high_temperature">అధిక ఎండ హెచ్చరిక</string>
+    <string name="alert_title_pesticide_reminder">పురుగుమందు పిచికారీ గుర్తు</string>
+    <string name="alert_title_fertilizer_reminder">ఎరువు వేసే సమయం గుర్తు</string>
+    <string name="alert_title_purchase_requirement">కొనుగోలు నమోదు అవసరం</string>
+    <string name="alert_title_purchase_hold">కొనుగోలు పరిశీలనలో ఉంది</string>
+    <string name="alert_title_phi_restriction">ఇప్పుడు కోత కోయవద్దు</string>
+    <string name="alert_title_phi_completed">వేచి ఉండే సమయం ముగిసింది</string>
+    <string name="alert_title_harvest_approaching">పంట కోత తేదీ దగ్గరలో ఉంది</string>
+    <string name="alert_title_harvesting_suitable">కోతకు అనుకూలమైన సమయం</string>
+    <string name="alert_title_rain_during_harvest">కోత సమయంలో వర్ష సూచన</string>
+    <string name="alert_title_disease_pest_risk">పంటను పరిశీలించండి</string>
+    <string name="alert_title_soil_testing">మట్టి పరీక్ష గుర్తు</string>
+    <string name="alert_title_favorable_price">పంటకు మంచి ధర ఉంది</string>
+    <string name="alert_title_lab_report">ల్యాబ్ రిపోర్టు సిద్ధంగా ఉంది</string>
+
+    <!-- 16 Agricultural Alerts: Short Messages -->
+    <string name="alert_msg_spraying_suitable">వాతావరణం బాగుంది. పిచికారీకి ముందు మందు లేబుల్ సూచనలు చూడండి.</string>
+    <string name="alert_msg_avoid_spraying">వర్షం లేదా గాలి కారణంగా ఇప్పుడు పిచికారీ చేయడం సురక్షితం కాదు.</string>
+    <string name="alert_msg_heavy_rainfall">మీ ప్రాంతంలో భారీ వర్షం పడవచ్చు. పంటను కాపాడండి, పిచికారీ వద్దు.</string>
+    <string name="alert_msg_high_temperature">ఎండ చాలా ఎక్కువగా ఉంది. లేబుల్ అనుమతిస్తే ఉదయం లేదా సాయంత్రం మాత్రమే వాడండి.</string>
+    <string name="alert_msg_pesticide_reminder">నిర్ణయించిన పురుగుమందు పిచికారీ సమయం వచ్చింది. లేబుల్ నియమాలు పాటించండి.</string>
+    <string name="alert_msg_fertilizer_reminder">మీ పంటకు ఎరువు వేసే సమయం దగ్గర పడింది.</string>
+    <string name="alert_msg_purchase_requirement">మందు వాడే ముందు అధీకృత దుకాణం కొనుగోలు వివరాలు నమోదు చేయండి.</string>
+    <string name="alert_msg_purchase_hold">మీ కొనుగోలు తనిఖీ పెండింగ్‌లో ఉంది. ఆమోదం వచ్చేవరకు వాడకండి.</string>
+    <string name="alert_msg_phi_restriction">ఇప్పుడు పంట కోయవద్దు. మందు పిచికారీ తర్వాత వేచి ఉండాల్సిన రోజులు పూర్తి కాలేదు.</string>
+    <string name="alert_msg_phi_completed">వేచి ఉండాల్సిన రోజులు ముగిశాయి. అమ్మకం ముందు ఇతర ల్యాబ్ నియమాలు కూడా చూడండి.</string>
+    <string name="alert_msg_harvest_approaching">కోత తేదీ దగ్గర పడింది. పంట పక్వత మరియు భద్రతా రోజులు చూసుకోండి.</string>
+    <string name="alert_msg_harvesting_suitable">పంట కోతకు వాతావరణం అనుకూలంగా ఉంది. ముందు పక్వత మరియు నియమాలు పరిశీలించండి.</string>
+    <string name="alert_msg_rain_during_harvest">కోత సమయంలో వర్షం వచ్చే అవకాశం ఉంది. కోత ప్రణాళిక చూసుకోండి.</string>
+    <string name="alert_msg_disease_pest_risk">పంట ఆకులు మరియు కాండాలలో పురుగులు లేదా తెగులు లక్షణాలు ఉన్నాయో చూడండి.</string>
+    <string name="alert_msg_soil_testing">మట్టి పరీక్ష సమయం దగ్గరలో ఉంది. పరీక్ష కోసం మట్టి నమూనా సేకరించండి.</string>
+    <string name="alert_msg_favorable_price">మార్కెట్‌లో మీ పంటకు మంచి ధర అందుబాటులో ఉంది.</string>
+    <string name="alert_msg_lab_report">మీ పంట ల్యాబ్ రిపోర్టు సిద్ధంగా ఉంది. అమ్మకం ముందు అధికారిక అనుమతి చూడండి.</string>
+
+    <!-- Enhanced UI Section & Status Copy -->
+    <string name="login_welcome_badge">రైతు వాయిస్ హెచ్చరిక పోర్టల్</string>
+    <string name="dashboard_alerts_section">వ్యవసాయ హెచ్చరికలు</string>
+    <string name="dashboard_assistance_section">సహాయం &amp; మద్దతు</string>
+    <string name="dashboard_syncing_alerts">వ్యవసాయ హెచ్చరికలను తనిఖీ చేస్తోంది…</string>
+    <string name="dashboard_voice_speaking">మాట్లాడుతోంది…</string>
+    <string name="dashboard_online_status">ఆన్‌లైన్</string>
+    <string name="dashboard_offline_status">ఆఫ్‌లైన్</string>
+    <string name="contact_tap_to_call">కాల్ చేయడానికి నొక్కండి</string>
+</resources>

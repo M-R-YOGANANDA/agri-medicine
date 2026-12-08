@@ -3,21 +3,50 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { FlaskConical, Filter, CheckCircle2 } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { FlaskConical, Search, X } from 'lucide-react';
+
+const LAB_WORKFLOW_STEPS = [
+  { key: 'received', label: 'Received' },
+  { key: 'under_review', label: 'Under Review' },
+  { key: 'sample_required', label: 'Sample Required' },
+  { key: 'sample_received', label: 'Sample In' },
+  { key: 'under_testing', label: 'Testing' },
+  { key: 'expert_review_required', label: 'Expert Review' },
+  { key: 'report_ready', label: 'Report Ready' },
+];
+
+const ALL_STATUSES = [
+  'under_review',
+  'additional_info_required',
+  'sample_required',
+  'sample_received',
+  'under_testing',
+  'expert_review_required',
+  'report_ready',
+  'closed',
+  'rejected',
+];
 
 export const LabRequestsView: React.FC = () => {
   const [requests, setRequests] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedReq, setSelectedReq] = useState<any>(null);
   const [newStatus, setNewStatus] = useState('under_review');
-  const [statusReason, setStatusReason] = useState('');
+  const [reason, setReason] = useState('');
+  const [updating, setUpdating] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const fetchRequests = async () => {
+    setLoading(true);
     try {
       const res = await api.get('/lab-requests');
-      setRequests(res.data.data || []);
+      const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
+      setRequests(list);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to load lab requests', err);
     } finally {
       setLoading(false);
     }
@@ -27,133 +56,242 @@ export const LabRequestsView: React.FC = () => {
     fetchRequests();
   }, []);
 
-  const handleUpdateStatus = async (e: React.FormEvent) => {
+  const openStatusModal = (req: any) => {
+    setSelectedReq(req);
+    setNewStatus(req.status === 'received' ? 'under_review' : req.status);
+    setReason('');
+    setErrorMsg('');
+  };
+
+  const handleStatusUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedReq) return;
+    setErrorMsg('');
+    setUpdating(true);
     try {
-      await api.patch(`/lab-requests/${selectedReq.request_id}/status`, {
+      const reqId = selectedReq.request_id || selectedReq._id;
+      await api.patch(`/lab-requests/${reqId}/status`, {
         new_status: newStatus,
-        reason: statusReason,
+        reason,
       });
       setSelectedReq(null);
-      fetchRequests();
+      await fetchRequests();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error updating status');
+      setErrorMsg(err.response?.data?.detail || 'Failed to update lab request status.');
+    } finally {
+      setUpdating(false);
     }
   };
+
+  const filtered = requests.filter((req) => {
+    const matchStatus = statusFilter === 'all' || req.status === statusFilter;
+    if (!matchStatus) return false;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      String(req.request_id || '').toLowerCase().includes(q) ||
+      String(req.request_type || '').toLowerCase().includes(q) ||
+      String(req.description || '').toLowerCase().includes(q) ||
+      String(req.farmer_id || '').toLowerCase().includes(q)
+    );
+  });
+
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Laboratory Testing Requests & Case Management"
-        description="Advance testing workflows through sequential stages: sample requirement, intake custody, chemical analysis, and report generation."
+        breadcrumbs={[
+          { label: 'Laboratory Portal', to: '/laboratory/dashboard' },
+          { label: 'Lab Requests' },
+        ]}
+        title="Diagnostic & Residue Requests"
+        description="Manage intake triage, track workflow milestones, and advance laboratory testing stages."
       />
 
-      {loading ? (
-        <div className="py-12 text-center text-agri-muted">Loading cases...</div>
-      ) : requests.length === 0 ? (
-        <EmptyState title="No active lab requests" description="Incoming test requests will appear here." />
+      {/* Filter Toolbar */}
+      <div className="saas-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'all', label: 'All' },
+            { id: 'received', label: 'Received' },
+            { id: 'under_review', label: 'Under Review' },
+            { id: 'sample_required', label: 'Sample Required' },
+            { id: 'sample_received', label: 'Sample In' },
+            { id: 'under_testing', label: 'Testing' },
+            { id: 'report_ready', label: 'Report Ready' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                statusFilter === tab.id
+                  ? 'bg-emerald-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full lg:w-72">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search request ID, type, description..."
+            className="saas-input pl-10"
+          />
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={FlaskConical}
+          title="No lab requests found"
+          description="No diagnostic requests match your current stage filter or search criteria."
+        />
       ) : (
         <div className="space-y-4">
-          {requests.map((r) => (
-            <div key={r.id} className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-agri-border gap-2">
-                <div>
-                  <span className="font-bold text-agri-dark text-base">{r.request_id}</span>
-                  <span className="text-xs text-agri-muted ml-2">&bull; Farmer {r.farmer_id} &bull; Crop {r.crop_cycle_id}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <StatusBadge status={r.status} />
-                  <button
-                    onClick={() => {
-                      setSelectedReq(r);
-                      setNewStatus(r.status);
-                    }}
-                    className="px-3 py-1 bg-teal-50 border border-teal-300 text-teal-800 text-xs font-semibold rounded-lg hover:bg-teal-100"
-                  >
-                    Advance Status
-                  </button>
-                </div>
-              </div>
-
-              <div className="py-3 text-xs space-y-1">
-                <p>
-                  <span className="text-agri-muted">Category: </span>
-                  <span className="capitalize font-semibold">{r.request_type?.replace(/_/g, ' ')}</span>
-                </p>
-                <p>
-                  <span className="text-agri-muted">Description: </span>
-                  <span>{r.description}</span>
-                </p>
-              </div>
-
-              {/* Status History */}
-              {r.status_history && r.status_history.length > 0 && (
-                <div className="mt-3 pt-3 border-t border-agri-border">
-                  <span className="text-[11px] font-semibold text-agri-muted uppercase">Workflow History:</span>
-                  <div className="flex flex-wrap gap-2 mt-1">
-                    {r.status_history.map((h: any, i: number) => (
-                      <span key={i} className="text-[11px] bg-agri-surface px-2 py-0.5 rounded border border-agri-border text-agri-text">
-                        {h.status?.replace(/_/g, ' ')} ({new Date(h.timestamp).toLocaleDateString()})
+          {filtered.map((req) => {
+            const currentStageIdx = LAB_WORKFLOW_STEPS.findIndex((s) => s.key === req.status);
+            return (
+              <div key={req.request_id || req._id} className="saas-card p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                        {req.request_id || String(req._id || '').slice(-8)}
                       </span>
-                    ))}
+                      <h3 className="text-base font-bold text-slate-900 capitalize">
+                        {String(req.request_type || 'lab testing').replace(/_/g, ' ')}
+                      </h3>
+                      <StatusBadge status={req.priority || 'normal'} />
+                    </div>
+                    <p className="text-xs text-slate-600 mt-2 leading-relaxed max-w-3xl">
+                      {req.description}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400 mt-2">
+                      <span>Farmer: {req.farmer_id}</span>
+                      <span>Field: {req.field_id}</span>
+                      <span>Cycle: {req.crop_cycle_id}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <StatusBadge status={req.status || 'received'} />
+                    <button
+                      type="button"
+                      onClick={() => openStatusModal(req)}
+                      className="saas-btn-secondary py-1.5 px-3 text-xs"
+                    >
+                      Update Stage
+                    </button>
                   </div>
                 </div>
-              )}
-            </div>
-          ))}
+
+                {/* Workflow Timeline Strip */}
+                <div className="pt-3 border-t border-slate-100 overflow-x-auto">
+                  <div className="flex items-center gap-1.5 min-w-max">
+                    {LAB_WORKFLOW_STEPS.map((step, idx) => {
+                      const isDone = currentStageIdx >= idx && currentStageIdx !== -1;
+                      return (
+                        <React.Fragment key={step.key}>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                              isDone
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                : 'bg-slate-50 border-slate-200 text-slate-400'
+                            }`}
+                          >
+                            {step.label}
+                          </span>
+                          {idx < LAB_WORKFLOW_STEPS.length - 1 && (
+                            <span className="w-3 h-px bg-slate-200 shrink-0" />
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
 
-      {/* Advance Status Modal */}
+      {/* Update Stage Modal */}
       {selectedReq && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-4">Advance Workflow Status: {selectedReq.request_id}</h3>
-            <form onSubmit={handleUpdateStatus} className="space-y-3 text-xs">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div>
-                <label className="block font-semibold text-agri-text mb-1">New Stage Status *</label>
+                <h2 className="text-lg font-bold text-slate-900">Update Request Status</h2>
+                <p className="text-xs font-mono text-slate-500 mt-0.5">
+                  {selectedReq.request_id || selectedReq._id}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedReq(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {errorMsg && (
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleStatusUpdate} className="space-y-4 mt-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Workflow Status Stage
+                </label>
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  className="saas-input"
                 >
-                  <option value="under_review">Under Initial Review</option>
-                  <option value="sample_required">Sample Required from Field</option>
-                  <option value="sample_received">Physical Sample Received at Lab</option>
-                  <option value="under_testing">Under Chemical/Spectrometry Testing</option>
-                  <option value="expert_review_required">Expert Senior Review Required</option>
-                  <option value="report_ready">Report Ready & Certified</option>
-                  <option value="closed">Closed</option>
-                  <option value="rejected">Rejected</option>
+                  {ALL_STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {s.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Notes / Reason *</label>
-                <input
-                  type="text"
-                  required
-                  value={statusReason}
-                  onChange={(e) => setStatusReason(e.target.value)}
-                  placeholder="e.g. Sample intake passed seal inspection, queueing for extraction"
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Note / Justification for Farmer
+                </label>
+                <textarea
+                  rows={3}
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  placeholder="Provide sample collection directions or review notes..."
+                  className="saas-input"
                 />
               </div>
 
-              <div className="flex space-x-2 pt-3">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setSelectedReq(null)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
+                  className="saas-btn-secondary"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 bg-teal-700 text-white rounded-lg hover:bg-teal-800 font-semibold"
-                >
-                  Update Status
+                <button type="submit" disabled={updating} className="saas-btn-primary">
+                  {updating ? 'Updating...' : 'Save Status Update'}
                 </button>
               </div>
             </form>
@@ -163,4 +301,3 @@ export const LabRequestsView: React.FC = () => {
     </div>
   );
 };
-

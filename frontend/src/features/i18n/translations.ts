@@ -16,311 +16,254 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
 export const translations: Record<SupportedLanguage, Record<string, string>> = {
   en: {
     // Brand
-    systemTitle: 'Smart Pesticide & Fertilizer Management System',
-    brandName: 'Smart AgriTrace',
-    officialCompliance: 'Official Agricultural Compliance & Traceability',
+    systemTitle: 'Agricultural Chemical Management',
+    brandName: 'AgriSafe',
+    officialCompliance: 'Crop Protection & Chemical Safety',
 
     // Top Nav
-    features: 'Core Features',
-    marketplace: 'Buyer Marketplace',
-    portalRoles: 'Portal Roles',
-    standards: 'CIB&RC & FSSAI Standards',
-    signInLogin: 'Sign In / Login',
+    navHome: 'Home',
+    navOverview: 'Overview',
+    navCapabilities: 'Capabilities',
+    marketplace: 'Crop Traceability',
+    signInLogin: 'Login',
+    getStarted: 'Get Started',
     farmerRegister: 'Farmer Register',
     backToHome: 'Back to Home',
-    selectRole: 'Select Your Role Portal',
-    viewAllLogins: 'View All Login Options',
+    backToPortals: 'All Portals',
+    selectRole: 'Select Portal',
+    viewAllLogins: 'View All Portals',
     language: 'Language',
 
     // Hero
-    heroPill: 'Official Agricultural Compliance & Traceability',
-    heroTitlePrefix: 'Responsible Crop Protection, ',
-    heroTitleHighlight: 'Verified From Field to Table',
+    heroTitle: 'Smarter Agricultural Chemical Management',
     heroDescription:
-      'An integrated platform connecting farmers, testing laboratories, government field officers, and input shopkeepers. Ensuring chemical application dosage is strictly calculated on active cultivated land, adhering to official CIB&RC labels, and validated with accredited residue testing.',
-    accessPortals: 'Access Role Portals',
-    browseMarketplace: 'Public Marketplace',
+      'Helping farmers make informed decisions about agricultural chemical application, purchase requirements and crop safety.',
+    loginToPortal: 'Login to Portal',
+    learnMore: 'Learn More',
+    heroImageAlt: 'Farmer preparing crop protection spray in an agricultural field',
 
-    // Trust Chips
-    statCibrc: '100% CIB&RC Compliance',
-    statCibrcDesc: 'Official Registered Labels',
-    statLab: 'LC-MS/MS Accredited',
-    statLabDesc: 'Residue Safety Testing',
-    statArea: 'GPS & Active Area',
-    statAreaDesc: 'Damage Verification',
+    // Core Capabilities (Two Primary Cards)
+    coreCapabilitiesHeading: 'Core Capabilities',
+    capTimingTitle: 'Application Timing',
+    capTimingDesc:
+      'Guidance on when pesticides or fertilizers should or should not be applied based on weather conditions, crop growth stage and safety intervals.',
+    capPurchaseTitle: 'Purchase Verification',
+    capPurchaseDesc:
+      'Support to determine which agricultural products are appropriate to buy, authorized and safe for active cultivated land before purchase.',
 
-    // Hero Image Card
-    activeLandPill: 'Active Cultivated Land Application',
-    fieldSafetyTitle: 'Field-Level Application Safety',
-    fieldSafetyDesc:
-      'Chemical purchases are strictly distinguished from actual field spray logs. Dosages follow active cultivated acreage to prevent over-application.',
-    phiBadgeTitle: 'Pre-Harvest Interval (PHI)',
-    phiBadgeDesc: 'Automated harvest delay safeguards',
+    // Supporting System Capabilities
+    systemCapabilitiesHeading: 'System Capabilities',
+    sysCapWeather: 'Weather-based advisories',
+    sysCapTracking: 'Application and harvest safety tracking',
+    sysCapLab: 'Laboratory residue reporting',
+    sysCapOfficer: 'Agricultural officer verification',
+    sysCapTraceability: 'Crop traceability',
 
     // Roles Section
-    rolesSectionTitle: 'Integrated User Roles',
-    rolesSectionHeading: 'Select Your Designated Portal to Sign In',
+    rolesSectionHeading: 'Select Your Portal',
     rolesSectionSub:
-      'Each stakeholder participates in an unbroken chain of custody, ensuring agricultural safety, validation, and fair commerce.',
-    enterPortal: 'Sign In to Portal',
+      'Sign in to your AgriSafe workspace for crop management, chemical checks, lab testing, or field verification.',
+    enterPortal: 'Open Portal',
 
     // Role Names & Descriptions
-    roleFarmer: 'Farmer Portal',
-    roleFarmerBadge: 'Producers & Growers',
-    roleFarmerDesc: 'Register land, manage crops, request lab tests, track harvest, and plan applications based on active acreage.',
+    roleFarmer: 'Farmer',
+    roleFarmerBadge: 'Cultivation & Sprays',
+    roleFarmerDesc: 'Manage land and crop details, schedule sprays, review purchases, and check harvest safety intervals.',
 
-    roleLab: 'Laboratory Personnel',
-    roleLabBadge: 'Quality & Testing',
-    roleLabDesc: 'Manage sample testing, LC-MS/MS residue checks, publish certified reports and food safety advice.',
+    roleLab: 'Testing Laboratory',
+    roleLabBadge: 'Residue Analysis',
+    roleLabDesc: 'Track sample custody, run residue analysis, and publish certified laboratory test reports.',
 
-    roleStaff: 'Agricultural Staff',
-    roleStaffBadge: 'Field Officers & Experts',
-    roleStaffDesc: 'Conduct field inspections, verify crop-failure claims with GPS evidence, and issue advisory guidance.',
+    roleStaff: 'Agricultural Officer',
+    roleStaffBadge: 'Field Verification',
+    roleStaffDesc: 'Verify field boundaries, inspect reported crop loss, and issue weather and spray advisories.',
 
-    roleShopkeeper: 'Agricultural Shopkeeper',
-    roleShopkeeperBadge: 'Input Retailers',
-    roleShopkeeperDesc: 'Stock verified products, validate intended uses, calculate dosages, and register authorized sales.',
+    roleShopkeeper: 'Shopkeeper',
+    roleShopkeeperBadge: 'Authorized Retail',
+    roleShopkeeperDesc: 'Verify farmer eligibility, run purchase checks against label limits, calculate dosage, and manage stock.',
 
-    roleAdmin: 'System Administrator',
-    roleAdminBadge: 'Governance & Security',
-    roleAdminDesc: 'Review land verifications, configure food safety standards, approve area changes & inspect audit trails.',
+    roleAdmin: 'Administrator',
+    roleAdminBadge: 'System Oversight',
+    roleAdminDesc: 'Approve land records and area changes, maintain standards and product catalogues, and view activity history.',
 
     // Marketplace Card
-    marketplaceCardTitle: 'Buyer Crop Marketplace',
+    marketplaceCardTitle: 'Crop Traceability',
     marketplaceCardDesc:
-      'Explore verified, lab-tested crops ready for purchase with full chemical spray timelines and downloadable residue certificates.',
-    browseHarvests: 'Browse Traceable Harvests',
-
-    // Core Pillars
-    pillarsTitle: 'Agricultural Rigor',
-    pillarsHeading: 'Designed for Authentic Indian Farming Realities',
-
-    pillarAreaTitle: 'Active Cultivated Area',
-    pillarAreaDesc:
-      'Dosage calculations strictly adjust if a crop portion suffers partial failure, preventing dangerous over-concentration.',
-
-    pillarLabelTitle: 'CIB&RC Label Strictness',
-    pillarLabelDesc:
-      'Every pesticide application is validated against registered government labels for targeted pest, dilution, and dosage limits.',
-
-    pillarPhiTitle: 'Pre-Harvest Interval (PHI)',
-    pillarPhiDesc:
-      'Harvesting cannot be confirmed if the safety breakdown interval of any applied chemical has not safely elapsed.',
-
-    pillarLabTitle: 'LC-MS/MS Residue Testing',
-    pillarLabDesc:
-      'Accredited testing labs log quantitative pesticide residue levels compared directly with official FSSAI/Codex MRL standards.',
+      'For crop buyers: review verified harvest dates, chemical application status, and residue test results.',
+    browseHarvests: 'View Traceable Crops',
 
     // Footer
-    footerCopy: 'Smart AgriTrace Platform. All rights reserved.',
-    footerCompliance: 'Compliant with CIB&RC & FSSAI Standards',
-    footerDemo: 'Demo Credentials available for testing across all 5 roles.',
+    footerDescription: 'Practical guidance for safer crop protection, harvest timing, and crop traceability.',
+    footerCopy: 'AgriSafe. All rights reserved.',
+    footerCompliance: 'Aligned with CIB&RC label rules & FSSAI MRL standards.',
   },
 
   kn: {
     // Brand
-    systemTitle: 'ಸ್ಮಾರ್ಟ್ ಕೀಟನಾಶಕ ಮತ್ತು ರಸಗೊಬ್ಬರ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ',
-    brandName: 'ಸ್ಮಾರ್ಟ್ ಅಗ್ರಿ-ಟ್ರೇಸ್',
-    officialCompliance: 'ಅಧಿಕೃತ ಕೃಷಿ ಅನುಸರಣೆ ಮತ್ತು ಪತ್ತೆಹಚ್ಚುವಿಕೆ',
+    systemTitle: 'ಕೃಷಿ ರಾಸಾಯನಿಕ ನಿರ್ವಹಣೆ',
+    brandName: 'AgriSafe',
+    officialCompliance: 'ಬೆಳೆ ಸಂರಕ್ಷಣೆ ಮತ್ತು ರಾಸಾಯನಿಕ ಸುರಕ್ಷತೆ',
 
     // Top Nav
-    features: 'ಮುಖ್ಯ ವೈಶಿಷ್ಟ್ಯಗಳು',
-    marketplace: 'ಖರೀದಿದಾರರ ಮಾರುಕಟ್ಟೆ',
-    portalRoles: 'ಪೋರ್ಟಲ್ ಪಾತ್ರಗಳು',
-    standards: 'CIB&RC ಮತ್ತು FSSAI ಮಾನದಂಡಗಳು',
-    signInLogin: 'ಸೈನ್ ಇನ್ / ಲಾಗಿನ್',
+    navHome: 'ಮುಖಪುಟ',
+    navOverview: 'ಅವಲೋಕನ',
+    navCapabilities: 'ಸಾಮರ್ಥ್ಯಗಳು',
+    marketplace: 'ಬೆಳೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆ',
+    signInLogin: 'ಲಾಗಿನ್',
+    getStarted: 'ಪ್ರಾರಂಭಿಸಿ',
     farmerRegister: 'ರೈತರ ನೋಂದಣಿ',
     backToHome: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
-    selectRole: 'ನಿಮ್ಮ ಪಾತ್ರದ ಪೋರ್ಟಲ್ ಆಯ್ಕೆಮಾಡಿ',
-    viewAllLogins: 'ಎಲ್ಲಾ ಲಾಗಿನ್ ಆಯ್ಕೆಗಳು',
+    backToPortals: 'ಎಲ್ಲಾ ಪೋರ್ಟಲ್‌ಗಳು',
+    selectRole: 'ಪೋರ್ಟಲ್ ಆಯ್ಕೆಮಾಡಿ',
+    viewAllLogins: 'ಎಲ್ಲಾ ಪೋರ್ಟಲ್‌ಗಳು',
     language: 'ಭಾಷೆ',
 
     // Hero
-    heroPill: 'ಅಧಿಕೃತ ಕೃಷಿ ಅನುಸರಣೆ ಮತ್ತು ಪಾರದರ್ಶಕತೆ',
-    heroTitlePrefix: 'ಜವಾಬ್ದಾರಿಯುತ ಬೆಳೆ ಸಂರಕ್ಷಣೆ, ',
-    heroTitleHighlight: 'ಹೊಲದಿಂದ ಗ್ರಾಹಕರ ತಟ್ಟೆಯವರೆಗೆ ಪರಿಶೀಲನೆ',
+    heroTitle: 'ಚುರುಕಾದ ಕೃಷಿ ರಾಸಾಯನಿಕ ನಿರ್ವಹಣೆ',
     heroDescription:
-      'ರೈತರು, ಗುಣಮಟ್ಟ ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯಗಳು, ಕೃಷಿ ಅಧಿಕಾರಿಗಳು ಮತ್ತು ರಸಗೊಬ್ಬರ ವ್ಯಾಪಾರಿಗಳನ್ನು ಸಂಪರ್ಕಿಸುವ ಸಂಯೋಜಿತ ವ್ಯವಸ್ಥೆ. ರಾಸಾಯನಿಕ ಬಳಕೆಯನ್ನು ಕೇವಲ ಸಕ್ರಿಯ ಕೃಷಿ ಭೂಮಿಗೆ ಮಾತ್ರ ಲೆಕ್ಕಹಾಕಿ, ಅಧಿಕೃತ CIB&RC ಲೇಬಲ್‌ಗಳ ಪ್ರಕಾರ ಮತ್ತು ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಗಳ ಮೂಲಕ ಸುರಕ್ಷತೆಯನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.',
-    accessPortals: 'ಪಾತ್ರ ಪೋರ್ಟಲ್‌ಗಳಿಗೆ ಪ್ರವೇಶಿಸಿ',
-    browseMarketplace: 'ಸಾರ್ವಜನಿಕ ಮಾರುಕಟ್ಟೆ',
+      'ಕೃಷಿ ರಾಸಾಯನಿಕ ಸಿಂಪರಣೆ, ಖರೀದಿ ಅಗತ್ಯತೆಗಳು ಮತ್ತು ಬೆಳೆ ಸುರಕ್ಷತೆಯ ಬಗ್ಗೆ ರೈತರು ಸರಿಯಾದ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
+    loginToPortal: 'ಪೋರ್ಟಲ್‌ಗೆ ಲಾಗಿನ್ ಮಾಡಿ',
+    learnMore: 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ',
+    heroImageAlt: 'ಕೃಷಿ ಭೂಮಿಯಲ್ಲಿ ರೈತ ಬೆಳೆ ಸಂರಕ್ಷಣೆ ಮಾಡುತ್ತಿರುವುದು',
 
-    // Trust Chips
-    statCibrc: '100% CIB&RC ಅನುಸರಣೆ',
-    statCibrcDesc: 'ನೋಂದಾಯಿತ ಅಧಿಕೃತ ಲೇಬಲ್‌ಗಳು',
-    statLab: 'LC-MS/MS ಮಾನ್ಯತೆ',
-    statLabDesc: 'ಕೀಟನಾಶಕ ಶೇಷ ಪರೀಕ್ಷೆ',
-    statArea: 'ಜಿಪಿಎಸ್ ಮತ್ತು ಸಕ್ರಿಯ ಪ್ರದೇಶ',
-    statAreaDesc: 'ಬೆಳೆ ಹಾನಿ ಪರಿಶೀಲನೆ',
+    // Core Capabilities
+    coreCapabilitiesHeading: 'ಪ್ರಮುಖ ಸಾಮರ್ಥ್ಯಗಳು',
+    capTimingTitle: 'ಸಿಂಪರಣಾ ಸಮಯ (Application Timing)',
+    capTimingDesc:
+      'ಹವಾಮಾನ ಪರಿಸ್ಥಿತಿ, ಬೆಳೆ ಬೆಳವಣಿಗೆಯ ಹಂತ ಮತ್ತು ಸುರಕ್ಷತಾ ಅವಧಿಯನ್ನು ಆಧರಿಸಿ ಕೀಟನಾಶಕ ಅಥವಾ ರಸಗೊಬ್ಬರವನ್ನು ಯಾವಾಗ ಬಳಸಬೇಕು ಅಥವಾ ಬಳಸಬಾರದು ಎಂಬ ಮಾರ್ಗದರ್ಶನ.',
+    capPurchaseTitle: 'ಖರೀದಿ ಪರಿಶೀಲನೆ (Purchase Verification)',
+    capPurchaseDesc:
+      'ಖರೀದಿಸುವ ಮೊದಲು ಸಕ್ರಿಯ ಕೃಷಿ ಭೂಮಿಗೆ ಯಾವ ಕೃಷಿ ಉತ್ಪನ್ನಗಳು ಸೂಕ್ತ, ಅಧಿಕೃತ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿವೆ ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸಲು ಸಹಾಯ.',
 
-    // Hero Image Card
-    activeLandPill: 'ಸಕ್ರಿಯ ಕೃಷಿ ಭೂಮಿಯ ಬಳಕೆ',
-    fieldSafetyTitle: 'ಕ್ಷೇತ್ರ ಮಟ್ಟದ ಸಿಂಪರಣಾ ಸುರಕ್ಷತೆ',
-    fieldSafetyDesc:
-      'ರಾಸಾಯನಿಕ ಖರೀದಿಗಳನ್ನು ನಿಜವಾದ ಹೊಲದ ಸಿಂಪರಣೆಯಿಂದ ಪ್ರತ್ಯೇಕಿಸಲಾಗುತ್ತದೆ. ಅಧಿಕ ಪ್ರಮಾಣದ ಸಿಂಪರಣೆ ತಡೆಗಟ್ಟಲು ಕೇವಲ ಸಕ್ರಿಯ ಬೆಳೆ ಪ್ರದೇಶಕ್ಕೆ ಡೋಸೇಜ್ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ.',
-    phiBadgeTitle: 'ಕೊಯ್ಲು ಪೂರ್ವ ವಿಶ್ರಾಂತಿ ಅವಧಿ (PHI)',
-    phiBadgeDesc: 'ಸ್ವಯಂಚಾಲಿತ ಕೊಯ್ಲು ವಿಳಂಬ ಸುರಕ್ಷತೆ',
+    // Supporting System Capabilities
+    systemCapabilitiesHeading: 'ವ್ಯವಸ್ಥೆಯ ಸಾಮರ್ಥ್ಯಗಳು',
+    sysCapWeather: 'ಹವಾಮಾನ ಆಧಾರಿತ ಸಲಹೆಗಳು',
+    sysCapTracking: 'ಸಿಂಪರಣೆ ಮತ್ತು ಕೊಯ್ಲು ಸುರಕ್ಷತೆ ಟ್ರ್ಯಾಕಿಂಗ್',
+    sysCapLab: 'ಪ್ರಯೋಗಾಲಯ ಶೇಷ ವರದಿ',
+    sysCapOfficer: 'ಕೃಷಿ ಅಧಿಕಾರಿಗಳ ಪರಿಶೀಲನೆ',
+    sysCapTraceability: 'ಬೆಳೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆ (Traceability)',
 
     // Roles Section
-    rolesSectionTitle: 'ಸಂಯೋಜಿತ ಬಳಕೆದಾರ ಪಾತ್ರಗಳು',
-    rolesSectionHeading: 'ಲಾಗಿನ್ ಮಾಡಲು ನಿಮ್ಮ ಗೊತ್ತುಪಡಿಸಿದ ಪೋರ್ಟಲ್ ಆಯ್ಕೆಮಾಡಿ',
+    rolesSectionHeading: 'ನಿಮ್ಮ ಪೋರ್ಟಲ್ ಆಯ್ಕೆಮಾಡಿ',
     rolesSectionSub:
-      'ಪ್ರತಿಯೊಬ್ಬ ಪಾಲುದಾರರೂ ಕೃಷಿ ಸುರಕ್ಷತೆ, ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ ಮತ್ತು ನ್ಯಾಯಯುತ ವ್ಯಾಪಾರವನ್ನು ಖಚಿತಪಡಿಸುವ ಸರಪಳಿಯಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತಾರೆ.',
-    enterPortal: 'ಪೋರ್ಟಲ್‌ಗೆ ಲಾಗಿನ್ ಮಾಡಿ',
+      'ಬೆಳೆ ನಿರ್ವಹಣೆ, ರಾಸಾಯನಿಕ ಪರಿಶೀಲನೆ, ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ ಅಥವಾ ಕ್ಷೇತ್ರ ಪರಿಶೀಲನೆಗಾಗಿ ನಿಮ್ಮ AgriSafe ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ.',
+    enterPortal: 'ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ',
 
     // Role Names & Descriptions
-    roleFarmer: 'ರೈತರ ಪೋರ್ಟಲ್',
-    roleFarmerBadge: 'ಬೆಳೆಗಾರರು & ಉತ್ಪಾದಕರು',
-    roleFarmerDesc: 'ಭೂಮಿ ನೋಂದಣಿ, ಬೆಳೆ ನಿರ್ವಹಣೆ, ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ ವಿನಂತಿ, ಕೊಯ್ಲು ಮತ್ತು ಸಕ್ರಿಯ ಪ್ರದೇಶಕ್ಕೆ ಡೋಸೇಜ್ ಯೋಜನೆ.',
+    roleFarmer: 'ರೈತರು',
+    roleFarmerBadge: 'ಬೆಳೆ ಮತ್ತು ಸಿಂಪರಣೆ',
+    roleFarmerDesc: 'ಭೂಮಿ ಮತ್ತು ಬೆಳೆ ವಿವರಗಳು, ಸಿಂಪರಣಾ ವೇಳಾಪಟ್ಟಿ, ಖರೀದಿ ದಾಖಲೆ ಮತ್ತು ಕೊಯ್ಲು ಸುರಕ್ಷತೆಯನ್ನು ನಿರ್ವಹಿಸಿ.',
 
-    roleLab: 'ಪ್ರಯೋಗಾಲಯ ಸಿಬ್ಬಂದಿ',
-    roleLabBadge: 'ಗುಣಮಟ್ಟ ಮತ್ತು ಪರೀಕ್ಷೆ',
-    roleLabDesc: 'ಮಾದರಿ ಪರೀಕ್ಷೆ, LC-MS/MS ಕೀಟನಾಶಕ ಶೇಷ ವಿಶ್ಲೇಷಣೆ, ಪ್ರಮಾಣೀಕೃತ ವರದಿಗಳು ಮತ್ತು ಆಹಾರ ಸುರಕ್ಷತಾ ಸಲಹೆ.',
+    roleLab: 'ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯ',
+    roleLabBadge: 'ಶೇಷ ವಿಶ್ಲೇಷಣೆ',
+    roleLabDesc: 'ಮಾದರಿ ದಾಖಲೆ, ಶೇಷ ಪರೀಕ್ಷೆ ಮತ್ತು ಪ್ರಮಾಣೀಕೃತ ಲ್ಯಾಬ್ ವರದಿಗಳನ್ನು ಪ್ರಕಟಿಸಿ.',
 
-    roleStaff: 'ಕೃಷಿ ಅಧಿಕಾರಿಗಳು & ಸಿಬ್ಬಂದಿ',
-    roleStaffBadge: 'ಕ್ಷೇತ್ರ ಅಧಿಕಾರಿಗಳು & ತಜ್ಞರು',
-    roleStaffDesc: 'ಸ್ಥಳೀಯ ಕ್ಷೇತ್ರ ತಪಾಸಣೆ, ಜಿಪಿಎಸ್ ಆಧಾರಿತ ಬೆಳೆ ಹಾನಿ ಪರಿಶೀಲನೆ ಮತ್ತು ತಾಂತ್ರಿಕ ಕೃಷಿ ಮಾರ್ಗದರ್ಶನ.',
+    roleStaff: 'ಕೃಷಿ ಅಧಿಕಾರಿಗಳು',
+    roleStaffBadge: 'ಕ್ಷೇತ್ರ ಪರಿಶೀಲನೆ',
+    roleStaffDesc: 'ಹೊಲ ಪರಿಶೀಲನೆ, ಬೆಳೆ ಹಾನಿ ದೃಢೀಕರಣ ಮತ್ತು ಹವಾಮಾನ ಹಾಗೂ ಸಿಂಪರಣಾ ಸಲಹೆಗಳನ್ನು ನೀಡಿ.',
 
-    roleShopkeeper: 'ಕೃಷಿ ಅಂಗಡಿಕಾರರು',
-    roleShopkeeperBadge: 'ರಸಗೊಬ್ಬರ ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿಗಳು',
-    roleShopkeeperDesc: 'ನೋಂದಾಯಿತ ರಾಸಾಯನಿಕ ದಾಸ್ತಾನು, ಸರಿಯಾದ ಬಳಕೆ ಪರಿಶೀಲನೆ, ಡೋಸೇಜ್ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಅಧಿಕೃತ ಮಾರಾಟ.',
+    roleShopkeeper: 'ಅಂಗಡಿಕಾರರು',
+    roleShopkeeperBadge: 'ಅಧಿಕೃತ ಮಾರಾಟ',
+    roleShopkeeperDesc: 'ರೈತರ ಪರಿಶೀಲನೆ, ಲೇಬಲ್ ನಿಯಮದಂತೆ ಖರೀದಿ ಪರಿಶೀಲನೆ, ಡೋಸೇಜ್ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ದಾಸ್ತಾನು ನಿರ್ವಹಿಸಿ.',
 
     roleAdmin: 'ವ್ಯವಸ್ಥಾಪಕರು (ಅಡ್ಮಿನ್)',
-    roleAdminBadge: 'ಆಡಳಿತ ಮತ್ತು ಸುರಕ್ಷತೆ',
-    roleAdminDesc: 'ಭೂ ದಾಖಲೆ ಪರಿಶೀಲನೆ, ಆಹಾರ ಸುರಕ್ಷತಾ ಮಾನದಂಡಗಳ ನಿರ್ವಹಣೆ, ಪ್ರದೇಶ ಬದಲಾವಣೆ ಅನುಮೋದನೆ ಮತ್ತು ಲೆಕ್ಕಪರಿಶೋಧನೆ.',
+    roleAdminBadge: 'ಆಡಳಿತ ಮೇಲ್ವಿಚಾರಣೆ',
+    roleAdminDesc: 'ಭೂ ದಾಖಲೆ ಮತ್ತು ಪ್ರದೇಶ ಬದಲಾವಣೆ ಅನುಮೋದನೆ, ಮಾನದಂಡಗಳು ಹಾಗೂ ಚಟುವಟಿಕೆ ಇತಿಹಾಸವನ್ನು ನಿರ್ವಹಿಸಿ.',
 
     // Marketplace Card
-    marketplaceCardTitle: 'ಖರೀದಿದಾರರ ಬೆಳೆ ಮಾರುಕಟ್ಟೆ',
+    marketplaceCardTitle: 'ಬೆಳೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆ',
     marketplaceCardDesc:
-      'ರಾಸಾಯನಿಕ ಸಿಂಪರಣೆಯ ಸಂಪೂರ್ಣ ಇತಿಹಾಸ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಲ್ಯಾಬ್ ಪ್ರಮಾಣಪತ್ರಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿದ ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ.',
-    browseHarvests: 'ಪರಿಶೀಲಿಸಿದ ಬೆಳೆಗಳನ್ನು ನೋಡಿ',
-
-    // Core Pillars
-    pillarsTitle: 'ಕೃಷಿ ನಿಖರತೆ',
-    pillarsHeading: 'ಭಾರತೀಯ ಕೃಷಿ ವಾಸ್ತವಗಳಿಗೆ ತಕ್ಕಂತೆ ರೂಪಿಸಲಾಗಿದೆ',
-
-    pillarAreaTitle: 'ಸಕ್ರಿಯ ಕೃಷಿ ಪ್ರದೇಶ',
-    pillarAreaDesc:
-      'ಬೆಳೆಯ ಒಂದು ಭಾಗ ಹಾನಿಗೊಳಗಾದರೆ ಡೋಸೇಜ್ ಲೆಕ್ಕಾಚಾರವು ಸರಿಹೊಂದುತ್ತದೆ, ಇದು ಅಪಾಯಕಾರಿ ಅಧಿಕ ಸಿಂಪರಣೆಯನ್ನು ತಡೆಯುತ್ತದೆ.',
-
-    pillarLabelTitle: 'ಕಟ್ಟುನಿಟ್ಟಾದ ಲೇಬಲ್ ಅನುಸರಣೆ',
-    pillarLabelDesc:
-      'ಪ್ರತಿಯೊಂದು ಕೀಟನಾಶಕ ಬಳಕೆಯನ್ನು ಕೀಟ, ಪ್ರಮಾಣ ಮತ್ತು ಮಿತಿಗಳಿಗಾಗಿ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಲೇಬಲ್‌ಗಳೊಂದಿಗೆ ತಾಳೆ ನೋಡಲಾಗುತ್ತದೆ.',
-
-    pillarPhiTitle: 'ಕೊಯ್ಲು ಪೂರ್ವ ವಿಶ್ರಾಂತಿ ಅವಧಿ (PHI)',
-    pillarPhiDesc:
-      'ಬಳಸಿದ ರಾಸಾಯನಿಕದ ಸುರಕ್ಷಿತ ವಿಘಟನೆಯ ಅವಧಿ ಮುಗಿಯುವವರೆಗೆ ಕೊಯ್ಲನ್ನು ದೃಢೀಕರಿಸಲು ವ್ಯವಸ್ಥೆಯು ಅನುಮತಿಸುವುದಿಲ್ಲ.',
-
-    pillarLabTitle: 'LC-MS/MS ಶೇಷ ಪರೀಕ್ಷೆ',
-    pillarLabDesc:
-      'ಮಾನ್ಯತೆ ಪಡೆದ ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯಗಳು FSSAI / ಕೋಡೆಕ್ಸ್ ಮಾನದಂಡಗಳ ಪ್ರಕಾರ ಕೀಟನಾಶಕ ಶೇಷಗಳ ನಿಖರ ಮಟ್ಟವನ್ನು ಪರೀಕ್ಷಿಸುತ್ತವೆ.',
+      'ಖರೀದಿದಾರರಿಗಾಗಿ: ಪರಿಶೀಲಿಸಿದ ಕೊಯ್ಲು ದಿನಾಂಕಗಳು ಮತ್ತು ಲ್ಯಾಬ್ ಶೇಷ ವರದಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ.',
+    browseHarvests: 'ಬೆಳೆ ವಿವರಗಳನ್ನು ನೋಡಿ',
 
     // Footer
-    footerCopy: 'ಸ್ಮಾರ್ಟ್ ಅಗ್ರಿ-ಟ್ರೇಸ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
-    footerCompliance: 'CIB&RC ಮತ್ತು FSSAI ಮಾನದಂಡಗಳಿಗೆ ಅನುಗುಣವಾಗಿದೆ',
-    footerDemo: 'ಎಲ್ಲಾ 5 ಪಾತ್ರಗಳಿಗೆ ಡೆಮೊ ಲಾಗಿನ್ ಲಭ್ಯವಿದೆ.',
+    footerDescription: 'ಸುರಕ್ಷಿತ ಬೆಳೆ ಸಂರಕ್ಷಣೆ, ಕೊಯ್ಲು ಸಮಯ ಮತ್ತು ಬೆಳೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆಗಾಗಿ ಸರಳ ಮಾರ್ಗದರ್ಶನ.',
+    footerCopy: 'AgriSafe. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+    footerCompliance: 'CIB&RC ಮತ್ತು FSSAI MRL ಮಾನದಂಡಗಳಿಗೆ ಅನುಗುಣವಾಗಿದೆ.',
   },
 
   hi: {
     // Brand
-    systemTitle: 'स्मार्ट कीटनाशक एवं उर्वरक प्रबंधन प्रणाली',
-    brandName: 'स्मार्ट एग्री-ट्रेस',
-    officialCompliance: 'आधिकारिक कृषि अनुपालन एवं ट्रेसेबिलिटी',
+    systemTitle: 'कृषि रसायन प्रबंधन',
+    brandName: 'AgriSafe',
+    officialCompliance: 'फसल सुरक्षा और रासायनिक मार्गदर्शन',
 
     // Top Nav
-    features: 'मुख्य विशेषताएं',
-    marketplace: 'क्रेता बाज़ार',
-    portalRoles: 'पोर्टल भूमिकाएँ',
-    standards: 'CIB&RC और FSSAI मानक',
-    signInLogin: 'साइन इन / लॉग इन',
+    navHome: 'होम',
+    navOverview: 'परिचय',
+    navCapabilities: 'क्षमताएँ',
+    marketplace: 'फसल ट्रेसेबिलिटी',
+    signInLogin: 'लॉग इन',
+    getStarted: 'शुरू करें',
     farmerRegister: 'किसान पंजीकरण',
-    backToHome: 'होम पेज पर वापस जाएं',
-    selectRole: 'अपना पोर्टल चुनें',
-    viewAllLogins: 'सभी लॉगिन विकल्प',
+    backToHome: 'होम पेज पर जाएं',
+    backToPortals: 'सभी पोर्टल',
+    selectRole: 'पोर्टल चुनें',
+    viewAllLogins: 'सभी पोर्टल देखें',
     language: 'भाषा',
 
     // Hero
-    heroPill: 'आधिकारिक कृषि अनुपालन एवं प्रमाणिकता',
-    heroTitlePrefix: 'जिम्मेदार फसल सुरक्षा, ',
-    heroTitleHighlight: 'खेत से लेकर थाली तक सत्यापित',
+    heroTitle: 'स्मार्ट कृषि रसायन प्रबंधन',
     heroDescription:
-      'किसानों, परीक्षण प्रयोगशालाओं, कृषि अधिकारियों और खुदरा विक्रेताओं को जोड़ने वाला एक एकीकृत मंच। यह सुनिश्चित करता है कि रासायनिक छिड़काव की खुराक सक्रिय खेती योग्य क्षेत्र पर आधारित हो और अधिकृत सीआईबी और आरसी लेबलों के अनुसार हो।',
-    accessPortals: 'पोर्टल में प्रवेश करें',
-    browseMarketplace: 'सार्वजनिक बाज़ार',
+      'किसानों को कृषि रसायन के छिड़काव, खरीद आवश्यकताओं और फसल सुरक्षा के बारे में सही निर्णय लेने में मदद करना।',
+    loginToPortal: 'पोर्टल में लॉग इन करें',
+    learnMore: 'और जानें',
+    heroImageAlt: 'खेत में फसल सुरक्षा छिड़काव की तैयारी करता किसान',
 
-    // Trust Chips
-    statCibrc: '100% CIB&RC अनुपालन',
-    statCibrcDesc: 'आधिकारिक पंजीकृत लेबल',
-    statLab: 'LC-MS/MS मान्यता प्राप्त',
-    statLabDesc: 'अवशेष सुरक्षा परीक्षण',
-    statArea: 'जीपीएस एवं सक्रिय क्षेत्र',
-    statAreaDesc: 'फसल क्षति सत्यापन',
+    // Core Capabilities
+    coreCapabilitiesHeading: 'मुख्य क्षमताएँ',
+    capTimingTitle: 'छिड़काव का समय (Application Timing)',
+    capTimingDesc:
+      'मौसम की स्थिति, फसल की अवस्था और सुरक्षा अंतराल के आधार पर कीटनाशक या उर्वरक कब डालें और कब न डालें, इसका मार्गदर्शन।',
+    capPurchaseTitle: 'खरीद सत्यापन (Purchase Verification)',
+    capPurchaseDesc:
+      'खरीदने से पहले यह तय करने में सहायता कि सक्रिय खेती योग्य भूमि के लिए कौन से कृषि उत्पाद उपयुक्त, अधिकृत और सुरक्षित हैं।',
 
-    // Hero Image Card
-    activeLandPill: 'सक्रिय खेती योग्य भूमि पर अनुप्रयोग',
-    fieldSafetyTitle: 'खेत स्तर पर छिड़काव सुरक्षा',
-    fieldSafetyDesc:
-      'रासायनिक खरीद को वास्तविक खेत छिड़काव से अलग रखा जाता है। अधिक मात्रा से बचने के लिए खुराक की गणना केवल सक्रिय फसल क्षेत्र के अनुसार होती है।',
-    phiBadgeTitle: 'कटाई-पूर्व प्रतीक्षा अवधि (PHI)',
-    phiBadgeDesc: 'सुरक्षित कटाई विलंब प्रणाली',
+    // Supporting System Capabilities
+    systemCapabilitiesHeading: 'प्रणाली की क्षमताएँ',
+    sysCapWeather: 'मौसम आधारित सलाह',
+    sysCapTracking: 'छिड़काव और कटाई सुरक्षा ट्रैकिंग',
+    sysCapLab: 'प्रयोगशाला अवशेष रिपोर्टिंग',
+    sysCapOfficer: 'कृषि अधिकारी सत्यापन',
+    sysCapTraceability: 'फसल ट्रेसेबिलिटी',
 
     // Roles Section
-    rolesSectionTitle: 'एकीकृत उपयोगकर्ता भूमिकाएँ',
-    rolesSectionHeading: 'लॉग इन करने के लिए अपना निर्दिष्ट पोर्टल चुनें',
+    rolesSectionHeading: 'अपना पोर्टल चुनें',
     rolesSectionSub:
-      'प्रत्येक हितधारक कृषि सुरक्षा, गुणवत्ता सत्यापन और निष्पक्ष व्यापार को बनाए रखने में महत्वपूर्ण भूमिका निभाता है।',
-    enterPortal: 'पोर्टल में लॉग इन करें',
+      'फसल प्रबंधन, रसायन जांच, लैब परीक्षण या खेत सत्यापन के लिए अपने AgriSafe पोर्टल में साइन इन करें।',
+    enterPortal: 'पोर्टल खोलें',
 
     // Role Names & Descriptions
-    roleFarmer: 'किसान पोर्टल',
-    roleFarmerBadge: 'उत्पादक एवं किसान',
-    roleFarmerDesc: 'भूमि पंजीकरण, फसल चक्र प्रबंधन, लैब परीक्षण अनुरोध, कटाई और सक्रिय क्षेत्र पर खुराक योजना।',
+    roleFarmer: 'किसान',
+    roleFarmerBadge: 'खेती और छिड़काव',
+    roleFarmerDesc: 'भूमि व फसल विवरण, छिड़काव कार्यक्रम, खरीद रिकॉर्ड और कटाई सुरक्षा अवधि प्रबंधित करें।',
 
-    roleLab: 'प्रयोगशाला कर्मी',
-    roleLabBadge: 'गुणवत्ता एवं परीक्षण',
-    roleLabDesc: 'नमूना परीक्षण, LC-MS/MS अवशेष विश्लेषण, प्रमाणित रिपोर्ट और खाद्य सुरक्षा सलाह जारी करना।',
+    roleLab: 'परीक्षण प्रयोगशाला',
+    roleLabBadge: 'अवशेष विश्लेषण',
+    roleLabDesc: 'नमूना हिरासत, अवशेष जांच और प्रमाणित प्रयोगशाला रिपोर्ट जारी करें।',
 
-    roleStaff: 'कृषि अधिकारी एवं कर्मचारी',
-    roleStaffBadge: 'क्षेत्रीय अधिकारी एवं विशेषज्ञ',
-    roleStaffDesc: 'खेत निरीक्षण, जीपीएस साक्ष्य के साथ फसल क्षति सत्यापन और तकनीकी कृषि मार्गदर्शन।',
+    roleStaff: 'कृषि अधिकारी',
+    roleStaffBadge: 'खेत सत्यापन',
+    roleStaffDesc: 'खेत सीमाओं का निरीक्षण, फसल क्षति जांच और मौसम व छिड़काव सलाह जारी करें।',
 
-    roleShopkeeper: 'कृषि दुकानदार / विक्रेता',
-    roleShopkeeperBadge: 'इनपुट खुदरा विक्रेता',
-    roleShopkeeperDesc: 'पंजीकृत रासायनिक स्टॉक, उपयोग सत्यापन, अनुशंसित खुराक गणना और अधिकृत बिक्री रिकॉर्ड।',
+    roleShopkeeper: 'दुकानदार',
+    roleShopkeeperBadge: 'अधिकृत बिक्री',
+    roleShopkeeperDesc: 'किसान सत्यापन, लेबल नियमों के अनुसार खरीद जांच, खुराक गणना और स्टॉक प्रबंधित करें।',
 
-    roleAdmin: 'सिस्टम व्यवस्थापक',
-    roleAdminBadge: 'प्रशासन एवं सुरक्षा',
-    roleAdminDesc: 'भूमि दस्तावेज़ सत्यापन, खाद्य सुरक्षा मानक विन्यास, क्षेत्र परिवर्तन अनुमोदन और ऑडिट लॉग।',
+    roleAdmin: 'प्रशासक',
+    roleAdminBadge: 'प्रणाली निगरानी',
+    roleAdminDesc: 'भूमि रिकॉर्ड व क्षेत्र परिवर्तन स्वीकृति, सुरक्षा मानक, उत्पाद सूची और गतिविधि इतिहास देखें।',
 
     // Marketplace Card
-    marketplaceCardTitle: 'क्रेता फसल बाज़ार',
+    marketplaceCardTitle: 'फसल ट्रेसेबिलिटी',
     marketplaceCardDesc:
-      'रासायनिक छिड़काव के पूरे इतिहास और डाउनलोड करने योग्य लैब प्रमाणपत्रों के साथ प्रमाणित फसलें खरीदें।',
-    browseHarvests: 'प्रमाणित फसलें देखें',
-
-    // Core Pillars
-    pillarsTitle: 'कृषि परिशुद्धता',
-    pillarsHeading: 'भारतीय कृषि की वास्तविकताओं के अनुकूल',
-
-    pillarAreaTitle: 'सक्रिय खेती योग्य क्षेत्र',
-    pillarAreaDesc:
-      'यदि फसल का कुछ हिस्सा क्षतिग्रस्त हो जाता है, तो खुराक केवल बचे हुए स्वस्थ क्षेत्र के लिए पुनर्गणित होती है।',
-
-    pillarLabelTitle: 'सख्त लेबल अनुपालन',
-    pillarLabelDesc:
-      'प्रत्येक कीटनाशक का उपयोग लक्षित कीट, घोल और खुराक सीमा के लिए पंजीकृत सरकारी लेबलों से जाँचा जाता है।',
-
-    pillarPhiTitle: 'कटाई-पूर्व प्रतीक्षा अवधि (PHI)',
-    pillarPhiDesc:
-      'जब तक छिड़के गए रसायन की सुरक्षित अपघटन अवधि पूरी नहीं होती, तब तक प्रणाली फसल कटाई की पुष्टि नहीं करती।',
-
-    pillarLabTitle: 'LC-MS/MS अवशेष परीक्षण',
-    pillarLabDesc:
-      'मान्यता प्राप्त प्रयोगशालाएँ FSSAI / कोडेक्स मानकों के अनुसार कीटनाशक अवशेषों की सटीक मात्रा की पुष्टि करती हैं।',
+      'फसल खरीदारों के लिए: सत्यापित कटाई तिथियाँ, छिड़काव स्थिति और लैब परीक्षण परिणाम देखें।',
+    browseHarvests: 'सत्यापित फसलें देखें',
 
     // Footer
-    footerCopy: 'स्मार्ट एग्री-ट्रेस प्लेटफॉर्म। सर्वाधिकार सुरक्षित।',
-    footerCompliance: 'CIB&RC एवं FSSAI मानकों के अनुरूप',
-    footerDemo: 'सभी 5 भूमिकाओं के लिए डेमो लॉगिन क्रेडेंशियल्स उपलब्ध हैं।',
+    footerDescription: 'सुरक्षित फसल संरक्षण, कटाई समय और फसल ट्रेसेबिलिटी के लिए व्यावहारिक मार्गदर्शन।',
+    footerCopy: 'AgriSafe. सर्वाधिकार सुरक्षित।',
+    footerCompliance: 'CIB&RC और FSSAI MRL मानकों के अनुरूप।',
   },
 };
 

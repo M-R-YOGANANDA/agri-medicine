@@ -3,32 +3,39 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { BookOpen, Plus, ShieldAlert } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { BookOpen, Plus, Search, X } from 'lucide-react';
 
 export const AdminStandardsView: React.FC = () => {
   const [standards, setStandards] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [ruleFilter, setRuleFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [showModal, setShowModal] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
 
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     authority: 'FSSAI',
-    title: 'Maximum Residue Limit for Chlorantraniliprole in Rice',
-    official_source: 'Food Safety and Standards (Contaminants, Toxins and Residues) Regulations',
-    version: '2023 Amendment',
-    effective_date: '2023-04-01',
-    applicable_crop_or_commodity: 'Paddy',
-    applicable_product_or_analyte: 'Chlorantraniliprole',
+    title: '',
+    official_source: 'FSSAI MRL Notification 2026',
+    version: '2026.1',
+    effective_date: new Date().toISOString().split('T')[0],
+    applicable_crop_or_commodity: '',
+    applicable_product_or_analyte: '',
     rule_type: 'mrl',
-    value: '0.5',
-    unit: 'mg/kg (ppm)',
+    value: '',
+    unit: 'mg/kg',
   });
 
   const fetchStandards = async () => {
+    setLoading(true);
     try {
-      const res = await api.get('/standards');
-      setStandards(res.data.data || []);
+      const res = await api.get('/standards?page_size=100');
+      const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
+      setStandards(list);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to fetch agricultural standards', err);
     } finally {
       setLoading(false);
     }
@@ -38,187 +45,373 @@ export const AdminStandardsView: React.FC = () => {
     fetchStandards();
   }, []);
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
+    const numValue = Number(formData.value);
+    if (Number.isNaN(numValue)) {
+      setFormError('Standard threshold value must be numeric.');
+      return;
+    }
+
+    setSubmitting(true);
     try {
       await api.post('/standards', {
-        ...form,
-        value: parseFloat(form.value),
+        ...formData,
+        value: numValue,
       });
-      alert('Agricultural regulatory standard recorded!');
       setShowModal(false);
-      fetchStandards();
+      setFormData({
+        authority: 'FSSAI',
+        title: '',
+        official_source: 'FSSAI MRL Notification 2026',
+        version: '2026.1',
+        effective_date: new Date().toISOString().split('T')[0],
+        applicable_crop_or_commodity: '',
+        applicable_product_or_analyte: '',
+        rule_type: 'mrl',
+        value: '',
+        unit: 'mg/kg',
+      });
+      await fetchStandards();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error creating standard');
+      setFormError(err.response?.data?.detail || 'Failed to publish standard rule.');
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  const filtered = standards.filter((s) => {
+    const matchRule = ruleFilter === 'all' || s.rule_type === ruleFilter;
+    if (!matchRule) return false;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      String(s.title || '').toLowerCase().includes(q) ||
+      String(s.authority || '').toLowerCase().includes(q) ||
+      String(s.applicable_crop_or_commodity || '').toLowerCase().includes(q) ||
+      String(s.applicable_product_or_analyte || '').toLowerCase().includes(q)
+    );
+  });
+
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Official Agricultural Standards & MRL Regulations"
-        description="FSSAI Maximum Residue Limits, Pre-Harvest Intervals, and Organic Certification benchmarks. Never invented; grounded strictly in official gazette sources."
+        breadcrumbs={[
+          { label: 'Administration', to: '/admin/dashboard' },
+          { label: 'FSSAI & MRL Standards' },
+        ]}
+        title="Regulatory Limits & Residue Standards"
+        description="Maintain official FSSAI Maximum Residue Limits (MRLs), CIB&RC pre-harvest wait windows, and safety benchmarks."
         action={
           <button
-            onClick={() => setShowModal(true)}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-800 text-white text-xs font-semibold rounded-lg hover:bg-slate-900 shadow-xs"
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setShowModal(true);
+            }}
+            className="saas-btn-primary"
           >
             <Plus className="w-4 h-4" />
-            <span>Add Official Standard</span>
+            Add Standard Rule
           </button>
         }
       />
 
-      <div className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-        {loading ? (
-          <div className="py-8 text-center text-agri-muted">Loading standard benchmarks...</div>
-        ) : standards.length === 0 ? (
-          <EmptyState title="No standards recorded" description="Add FSSAI MRL or CIB&RC PHI limits." />
-        ) : (
+      <div className="saas-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'all', label: 'All Rules' },
+            { id: 'mrl', label: 'MRL Limits' },
+            { id: 'phi', label: 'Pre-Harvest (PHI)' },
+            { id: 'organic_requirement', label: 'Organic Spec' },
+            { id: 'fertilizer_spec', label: 'Fertilizer Spec' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setRuleFilter(tab.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                ruleFilter === tab.id
+                  ? 'bg-emerald-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full lg:w-72">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search crop, analyte, or authority..."
+            className="saas-input pl-10"
+          />
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={BookOpen}
+          title="No regulatory standards match"
+          description="Publish official MRL thresholds or PHI compliance rules for automated lab verification."
+        />
+      ) : (
+        <div className="saas-card overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-agri-surface text-agri-muted uppercase text-[11px] font-semibold border-b border-agri-border">
-                <tr>
-                  <th className="py-3 px-4">Standard ID</th>
-                  <th className="py-3 px-4">Authority</th>
-                  <th className="py-3 px-4">Commodity / Crop</th>
-                  <th className="py-3 px-4">Chemical Analyte</th>
-                  <th className="py-3 px-4">Rule Type</th>
-                  <th className="py-3 px-4">Threshold Value</th>
-                  <th className="py-3 px-4">Status</th>
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="saas-table-head">
+                  <th className="py-3.5 px-5">Authority &amp; Rule</th>
+                  <th className="py-3.5 px-5">Rule Type</th>
+                  <th className="py-3.5 px-5">Crop / Commodity</th>
+                  <th className="py-3.5 px-5">Analyte / Active</th>
+                  <th className="py-3.5 px-5">Permitted Threshold</th>
+                  <th className="py-3.5 px-5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-agri-border">
-                {standards.map((s) => (
-                  <tr key={s.id} className="hover:bg-agri-surface/40">
-                    <td className="py-3 px-4 font-bold text-agri-dark">{s.standard_id}</td>
-                    <td className="py-3 px-4">{s.authority}</td>
-                    <td className="py-3 px-4 font-semibold text-agri-text">{s.applicable_crop_or_commodity}</td>
-                    <td className="py-3 px-4 font-mono text-xs">{s.applicable_product_or_analyte}</td>
-                    <td className="py-3 px-4 uppercase text-xs font-bold text-agri-muted">{s.rule_type}</td>
-                    <td className="py-3 px-4 font-bold text-agri-primary">{s.value} {s.unit}</td>
-                    <td className="py-3 px-4"><StatusBadge status={s.verification_status} /></td>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filtered.map((std) => (
+                  <tr key={std.standard_id || std._id} className="hover:bg-slate-50/70">
+                    <td className="py-3.5 px-5">
+                      <div className="font-semibold text-slate-900">{std.title}</div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">
+                        {std.authority} • v{std.version} ({std.effective_date})
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-5">
+                      <span className="inline-flex px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-semibold uppercase">
+                        {std.rule_type}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-5 font-medium text-slate-800">
+                      {std.applicable_crop_or_commodity}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs text-slate-600">
+                      {std.applicable_product_or_analyte}
+                    </td>
+                    <td className="py-3.5 px-5 font-mono font-bold text-emerald-800 whitespace-nowrap">
+                      {std.value} {std.unit}
+                    </td>
+                    <td className="py-3.5 px-5">
+                      <StatusBadge status={std.verification_status || 'verified'} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Modal */}
+      {/* Add Standard Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-4">Add Official Standard Specification</h3>
-            <form onSubmit={handleCreate} className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">Publish Standard Rule</h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Defines benchmark MRL, PHI, or purity tolerances.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {formError && (
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                {formError}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Authority *</label>
-                  <input
-                    type="text"
-                    required
-                    value={form.authority}
-                    onChange={(e) => setForm({ ...form, authority: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
-                  />
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Regulatory Authority
+                  </label>
+                  <select
+                    value={formData.authority}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, authority: e.target.value }))
+                    }
+                    className="saas-input"
+                  >
+                    <option value="FSSAI">FSSAI</option>
+                    <option value="CIB&RC">CIB&amp;RC</option>
+                    <option value="Codex">Codex Alimentarius</option>
+                    <option value="FCO">Fertilizer Control Order (FCO)</option>
+                  </select>
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Rule Type</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Rule Category
+                  </label>
                   <select
-                    value={form.rule_type}
-                    onChange={(e) => setForm({ ...form, rule_type: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm uppercase font-semibold"
+                    value={formData.rule_type}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, rule_type: e.target.value }))
+                    }
+                    className="saas-input"
                   >
                     <option value="mrl">Maximum Residue Limit (MRL)</option>
                     <option value="phi">Pre-Harvest Interval (PHI)</option>
-                    <option value="organic_requirement">Organic Compliance Rule</option>
+                    <option value="organic_requirement">Organic Requirement</option>
+                    <option value="fertilizer_spec">Fertilizer Spec</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Standard Title *</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Rule Title
+                </label>
                 <input
                   type="text"
                   required
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  value={formData.title}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
+                  placeholder="e.g., Chlorpyrifos Maximum Residue Limit in Tomato"
+                  className="saas-input"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Crop / Commodity *</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Crop / Commodity
+                  </label>
                   <input
                     type="text"
                     required
-                    value={form.applicable_crop_or_commodity}
-                    onChange={(e) => setForm({ ...form, applicable_crop_or_commodity: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    value={formData.applicable_crop_or_commodity}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        applicable_crop_or_commodity: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g., Tomato"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Chemical Analyte *</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Active Ingredient / Analyte
+                  </label>
                   <input
                     type="text"
                     required
-                    value={form.applicable_product_or_analyte}
-                    onChange={(e) => setForm({ ...form, applicable_product_or_analyte: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    value={formData.applicable_product_or_analyte}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        applicable_product_or_analyte: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g., Chlorpyrifos"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Limit Threshold Value *</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Limit Value
+                  </label>
                   <input
                     type="number"
-                    step="0.01"
+                    step="any"
                     required
-                    value={form.value}
-                    onChange={(e) => setForm({ ...form, value: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    value={formData.value}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, value: e.target.value }))}
+                    placeholder="0.5"
+                    className="saas-input font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Measurement Unit</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Unit
+                  </label>
                   <input
                     type="text"
                     required
-                    value={form.unit}
-                    onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    value={formData.unit}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, unit: e.target.value }))}
+                    placeholder="mg/kg or days"
+                    className="saas-input"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Effective Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={formData.effective_date}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, effective_date: e.target.value }))
+                    }
+                    className="saas-input"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block font-semibold text-agri-text mb-1">Official Publication Gazette Source</label>
-                <input
-                  type="text"
-                  required
-                  value={form.official_source}
-                  onChange={(e) => setForm({ ...form, official_source: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Official Source Document
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.official_source}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, official_source: e.target.value }))
+                    }
+                    className="saas-input"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Standard Version
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.version}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, version: e.target.value }))}
+                    className="saas-input"
+                  />
+                </div>
               </div>
 
-              <div className="flex space-x-2 pt-3">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
+                  className="saas-btn-secondary"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-900 font-semibold"
-                >
-                  Save Standard
+                <button type="submit" disabled={submitting} className="saas-btn-primary">
+                  {submitting ? 'Publishing...' : 'Publish Standard'}
                 </button>
               </div>
             </form>
@@ -228,4 +421,3 @@ export const AdminStandardsView: React.FC = () => {
     </div>
   );
 };
-

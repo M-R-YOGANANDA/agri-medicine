@@ -1,0 +1,24 @@
+# Gradle & Kotlin build caches
+.gradle/
+.kotlin/
+build/
+app/build/
+.cxx/
+
+# Local IDE & SDK configuration (contains machine-specific sdk.dir)
+local.properties
+*.iml
+.idea/
+
+# Built Android packages & signing keys
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+captures/
+
+# Firebase credentials (keep google-services.json.example only)
+google-services.json
+app/google-services.json

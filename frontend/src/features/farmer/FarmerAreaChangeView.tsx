@@ -3,13 +3,15 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { AlertTriangle, Plus, MapPin, CheckCircle2 } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { AlertTriangle, X, ShieldAlert } from 'lucide-react';
 
 export const FarmerAreaChangeView: React.FC = () => {
   const [requests, setRequests] = useState<any[]>([]);
   const [cropCycles, setCropCycles] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const [form, setForm] = useState({
     crop_cycle_id: '',
@@ -19,8 +21,8 @@ export const FarmerAreaChangeView: React.FC = () => {
     reported_failed_area: '',
     area_unit: 'acres',
     reason: '',
-    gps_lat: '12.5218',
-    gps_lon: '76.8951',
+    gps_lat: '',
+    gps_lon: '',
   });
 
   const fetchData = async () => {
@@ -67,13 +69,17 @@ export const FarmerAreaChangeView: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
     const prop = parseFloat(form.proposed_active_area);
     const fail = parseFloat(form.reported_failed_area);
 
     if (Math.abs(prop + fail - form.previous_area) > 0.01) {
-      alert(`Invalid areas: Proposed active (${prop}) + Failed area (${fail}) must exactly equal current active area (${form.previous_area})`);
+      setFormError(`Remaining area (${prop}) + loss area (${fail}) must equal current active area (${form.previous_area}).`);
       return;
     }
+
+    const lat = form.gps_lat ? parseFloat(form.gps_lat) : 0;
+    const lon = form.gps_lon ? parseFloat(form.gps_lon) : 0;
 
     try {
       await api.post('/area-change-requests', {
@@ -85,75 +91,86 @@ export const FarmerAreaChangeView: React.FC = () => {
         area_unit: form.area_unit,
         reason: form.reason,
         gps_observations: [
-          { lat: parseFloat(form.gps_lat), lon: parseFloat(form.gps_lon), time: new Date().toISOString() },
+          { lat: Number.isFinite(lat) ? lat : 0, lon: Number.isFinite(lon) ? lon : 0, time: new Date().toISOString() },
         ],
       });
       setShowModal(false);
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error submitting crop failure report');
+      setFormError(err.response?.data?.error?.message || 'Error submitting crop loss report');
     }
   };
+
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Crop Failure & Area Change Registry"
-        description="Report partial or total crop loss with verifiable GPS observations. Approved reductions update future dosage calculations while preserving historical records."
+        breadcrumbs={[
+          { label: 'Overview', to: '/farmer/dashboard' },
+          { label: 'Crop Loss & Active Area' },
+        ]}
+        title="Crop Loss"
+        description="Report partial or total crop loss so chemical dosage calculations adjust accurately."
         action={
           <button
-            onClick={() => setShowModal(true)}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-amber-600 text-white text-xs font-semibold rounded-lg hover:bg-amber-700 shadow-xs"
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setShowModal(true);
+            }}
+            className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm"
           >
             <AlertTriangle className="w-4 h-4" />
-            <span>Report Crop Failure</span>
+            <span>Report Crop Loss</span>
           </button>
         }
       />
 
-      {loading ? (
-        <div className="py-12 text-center text-agri-muted">Loading crop loss filings...</div>
-      ) : requests.length === 0 ? (
+      {requests.length === 0 ? (
         <EmptyState
-          title="No crop failure claims recorded"
-          description="If pest infestation, flood, or drought impacts part of your crop, submit a documented failure claim here."
+          title="No crop loss reports"
+          description="Submit a report if weather, pests, or disease damages part of an active crop."
+          icon={AlertTriangle}
         />
       ) : (
         <div className="space-y-4">
           {requests.map((r) => (
-            <div key={r.id} className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-agri-border gap-2">
+            <div key={r.id} className="saas-card p-5">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
                 <div>
-                  <span className="font-bold text-agri-dark text-base">{r.request_id}</span>
-                  <span className="text-xs text-agri-muted ml-2">&bull; Crop Cycle: {r.crop_cycle_id}</span>
+                  <span className="font-bold text-slate-900 text-sm">{r.request_id}</span>
+                  <span className="text-xs text-slate-500 ml-2">&bull; {r.crop_cycle_id}</span>
                 </div>
                 <StatusBadge status={r.status} />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 text-xs">
                 <div>
-                  <span className="text-agri-muted block">Previous Active Area</span>
-                  <span className="font-bold text-agri-text">{r.previous_area} {r.area_unit}</span>
+                  <span className="text-slate-500 block">Previous Area</span>
+                  <span className="font-bold text-slate-900">{r.previous_area} {r.area_unit}</span>
                 </div>
                 <div>
-                  <span className="text-agri-muted block">Reported Failed Area</span>
+                  <span className="text-slate-500 block">Loss Area</span>
                   <span className="font-bold text-red-700">{r.reported_failed_area} {r.area_unit}</span>
                 </div>
                 <div>
-                  <span className="text-agri-muted block">Proposed Active Area</span>
-                  <span className="font-bold text-agri-primary">{r.proposed_active_area} {r.area_unit}</span>
+                  <span className="text-slate-500 block">Remaining Active Area</span>
+                  <span className="font-bold text-emerald-800">{r.proposed_active_area} {r.area_unit}</span>
                 </div>
                 <div>
-                  <span className="text-agri-muted block">Submission Date</span>
-                  <span className="font-medium">{new Date(r.created_at).toLocaleDateString()}</span>
+                  <span className="text-slate-500 block">Submitted</span>
+                  <span className="text-slate-700">{new Date(r.created_at).toLocaleDateString()}</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-agri-surface rounded-lg text-xs border border-agri-border">
-                <span className="font-semibold text-agri-dark">Loss Justification: </span>
-                <span className="text-agri-muted">{r.reason}</span>
+              <div className="p-3 bg-slate-50 rounded-xl text-xs border border-slate-200/70">
+                <span className="font-semibold text-slate-800">Reason: </span>
+                <span className="text-slate-600">{r.reason}</span>
                 {r.review_reason && (
-                  <div className="mt-2 pt-2 border-t border-agri-border font-semibold text-emerald-800">
+                  <div className="mt-2 pt-2 border-t border-slate-200/70 font-semibold text-emerald-800">
                     Review Decision: {r.review_reason}
                   </div>
                 )}
@@ -163,35 +180,45 @@ export const FarmerAreaChangeView: React.FC = () => {
         </div>
       )}
 
-      {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-4">Report Crop Loss & Propose Area Change</h3>
-            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-bold text-slate-900">Report Crop Loss</h3>
+              <button type="button" onClick={() => setShowModal(false)} className="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {formError && (
+              <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 shrink-0" />
+                <span>{formError}</span>
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Select Crop Cycle *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Crop Cycle *</label>
                 <select
                   required
                   value={form.crop_cycle_id}
                   onChange={(e) => handleSelectCrop(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  className="saas-input"
                 >
                   {cropCycles.map((c) => (
                     <option key={c.crop_cycle_id} value={c.crop_cycle_id}>
-                      {c.crop_name} ({c.crop_cycle_id}) &bull; Current: {c.current_active_area} {c.area_unit}
+                      {c.crop_name} ({c.crop_cycle_id}) &bull; {c.current_active_area} {c.area_unit}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
-                Current Registered Active Cultivated Area: <strong>{form.previous_area} {form.area_unit}</strong>
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                Current Active Area: <strong>{form.previous_area} {form.area_unit}</strong>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Reported Failed Area *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Failed Area *</label>
                   <input
                     type="number"
                     step="0.01"
@@ -199,11 +226,11 @@ export const FarmerAreaChangeView: React.FC = () => {
                     value={form.reported_failed_area}
                     onChange={(e) => setForm({ ...form, reported_failed_area: e.target.value })}
                     placeholder="e.g. 2.0"
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Proposed Remaining Active Area *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Remaining Active Area *</label>
                   <input
                     type="number"
                     step="0.01"
@@ -211,57 +238,57 @@ export const FarmerAreaChangeView: React.FC = () => {
                     value={form.proposed_active_area}
                     onChange={(e) => setForm({ ...form, proposed_active_area: e.target.value })}
                     placeholder="e.g. 3.0"
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Cause of Damage & Description *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Cause &amp; Details *</label>
                 <textarea
                   required
                   rows={3}
                   value={form.reason}
                   onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                  placeholder="Describe damage source (e.g. Stem borer outbreak, flash waterlogging) and location within field"
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  placeholder="Describe the crop damage details"
+                  className="saas-input"
                 ></textarea>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Observed Latitude</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Latitude (Optional)</label>
                   <input
-                    type="text"
+                    type="number"
+                    step="any"
                     value={form.gps_lat}
                     onChange={(e) => setForm({ ...form, gps_lat: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    placeholder="12.5218"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Observed Longitude</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Longitude (Optional)</label>
                   <input
-                    type="text"
+                    type="number"
+                    step="any"
                     value={form.gps_lon}
                     onChange={(e) => setForm({ ...form, gps_lon: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    placeholder="76.8951"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
-              <div className="flex space-x-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
-                >
+              <div className="flex gap-2.5 pt-3">
+                <button type="button" onClick={() => setShowModal(false)} className="saas-btn-secondary flex-1">
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-semibold"
+                  className="flex-1 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold"
                 >
-                  Submit for Staff Review
+                  Submit Report
                 </button>
               </div>
             </form>
@@ -271,4 +298,3 @@ export const FarmerAreaChangeView: React.FC = () => {
     </div>
   );
 };
-

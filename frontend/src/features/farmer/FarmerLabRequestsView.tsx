@@ -3,7 +3,8 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { FlaskConical, Plus, FileText, CheckCircle2 } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { FlaskConical, Plus, FileText, X, ShieldAlert } from 'lucide-react';
 
 export const FarmerLabRequestsView: React.FC = () => {
   const [requests, setRequests] = useState<any[]>([]);
@@ -11,6 +12,7 @@ export const FarmerLabRequestsView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [selectedReport, setSelectedReport] = useState<any>(null);
+  const [formError, setFormError] = useState('');
 
   const [form, setForm] = useState({
     crop_cycle_id: '',
@@ -47,14 +49,26 @@ export const FarmerLabRequestsView: React.FC = () => {
     fetchData();
   }, []);
 
+  const handleCropChange = (cycleId: string) => {
+    const c = crops.find((item) => item.crop_cycle_id === cycleId);
+    if (c) {
+      setForm((prev) => ({
+        ...prev,
+        crop_cycle_id: c.crop_cycle_id,
+        field_id: c.field_id,
+      }));
+    }
+  };
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
     try {
       await api.post('/lab-requests', form);
       setShowModal(false);
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error submitting lab request');
+      setFormError(err.response?.data?.error?.message || 'Error submitting lab request');
     }
   };
 
@@ -65,69 +79,81 @@ export const FarmerLabRequestsView: React.FC = () => {
       if (found) {
         setSelectedReport(found);
       } else {
-        alert('Report is still being drafted or reviewed by accredited laboratory.');
+        alert('Report is not published yet.');
       }
     } catch (err) {
       alert('Error fetching report');
     }
   };
 
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Accredited Laboratory Requests & Residue Reports"
-        description="Submit samples for pesticide residue analysis (LC-MS/MS), disease diagnostic, and soil fertility verification."
+        breadcrumbs={[
+          { label: 'Overview', to: '/farmer/dashboard' },
+          { label: 'Lab Reports' },
+        ]}
+        title="Lab Reports"
+        description="Submit crop, soil, or residue test requests and review certified lab findings."
         action={
           <button
-            onClick={() => setShowModal(true)}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-agri-primary text-white text-xs font-semibold rounded-lg hover:bg-agri-dark shadow-xs"
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setShowModal(true);
+            }}
+            className="saas-btn-primary"
           >
             <Plus className="w-4 h-4" />
-            <span>Request Lab Testing</span>
+            <span>Request Lab Test</span>
           </button>
         }
       />
 
-      {loading ? (
-        <div className="py-12 text-center text-agri-muted">Loading laboratory cases...</div>
-      ) : requests.length === 0 ? (
+      {requests.length === 0 ? (
         <EmptyState
-          title="No laboratory requests active"
-          description="Request official residue or plant health testing to obtain verified compliance certificates."
+          title="No lab requests"
+          description="Submit a residue, soil health, or disease testing request for an active crop."
+          icon={FlaskConical}
         />
       ) : (
         <div className="space-y-4">
           {requests.map((r) => (
-            <div key={r.id} className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-agri-border gap-2">
-                <div className="flex items-center space-x-2">
-                  <FlaskConical className="w-5 h-5 text-agri-primary" />
-                  <span className="font-bold text-agri-dark text-base">{r.request_id}</span>
-                  <span className="text-xs text-agri-muted">&bull; Crop: {r.crop_cycle_id}</span>
+            <div key={r.id} className="saas-card p-5">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
+                <div className="flex items-center space-x-2.5">
+                  <FlaskConical className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span className="font-bold text-slate-900 text-sm">{r.request_id}</span>
+                  <span className="text-xs text-slate-500">&bull; {r.crop_cycle_id}</span>
                 </div>
                 <StatusBadge status={r.status} />
               </div>
 
               <div className="py-3 text-xs space-y-1">
                 <p className="capitalize">
-                  <span className="text-agri-muted">Category: </span>
-                  <span className="font-semibold">{r.request_type.replace(/_/g, ' ')}</span>
+                  <span className="text-slate-500">Test Type: </span>
+                  <span className="font-semibold text-slate-800">{r.request_type.replace(/_/g, ' ')}</span>
                 </p>
                 <p>
-                  <span className="text-agri-muted">Case Description: </span>
-                  <span>{r.description}</span>
+                  <span className="text-slate-500">Notes: </span>
+                  <span className="text-slate-700">{r.description}</span>
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-agri-border flex items-center justify-between text-xs">
-                <span className="text-agri-muted">Submitted on: {new Date(r.created_at).toLocaleDateString()}</span>
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span className="text-slate-500">Submitted {new Date(r.created_at).toLocaleDateString()}</span>
                 {r.status === 'report_ready' && (
                   <button
+                    type="button"
                     onClick={() => viewReport(r.request_id)}
-                    className="inline-flex items-center space-x-1.5 px-3 py-1 bg-emerald-50 text-agri-primary border border-emerald-300 font-semibold rounded-lg hover:bg-emerald-100"
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold rounded-xl hover:bg-emerald-100"
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>View Certified Lab Report</span>
+                    <span>View Report</span>
                   </button>
                 )}
               </div>
@@ -136,41 +162,43 @@ export const FarmerLabRequestsView: React.FC = () => {
         </div>
       )}
 
-      {/* Report Modal */}
       {selectedReport && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 border border-agri-border shadow-xl">
-            <div className="flex justify-between items-center pb-3 mb-4 border-b border-agri-border">
-              <h3 className="font-bold text-agri-dark text-base">Certified Laboratory Test Report</h3>
-              <button onClick={() => setSelectedReport(null)} className="text-xs font-bold text-agri-muted">✕</button>
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex justify-between items-center pb-3 mb-4 border-b border-slate-100">
+              <h3 className="font-bold text-slate-900 text-base">Laboratory Report</h3>
+              <button type="button" onClick={() => setSelectedReport(null)} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="p-3 bg-agri-surface rounded-lg border border-agri-border">
-                <p className="font-bold text-agri-dark text-sm">{selectedReport.test_name}</p>
-                <p className="text-agri-muted">Report ID: {selectedReport.report_id} &bull; Method: {selectedReport.method}</p>
+            <div className="space-y-3.5 text-xs">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                <p className="font-bold text-slate-900 text-sm">{selectedReport.test_name}</p>
+                <p className="text-slate-500 mt-0.5">Report {selectedReport.report_id} &bull; {selectedReport.method}</p>
               </div>
 
-              <div>
-                <p className="font-bold text-agri-dark mb-1">Measured Residue Concentrations:</p>
-                <pre className="bg-agri-bg p-3 rounded-lg text-xs font-mono border border-agri-border">
-                  {JSON.stringify(selectedReport.results, null, 2)}
-                </pre>
+              <div className="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+                {Object.entries(selectedReport.results || {}).map(([analyte, val]) => (
+                  <div key={analyte} className="flex justify-between px-3.5 py-2.5 bg-white">
+                    <span className="font-medium text-slate-800">{analyte}</span>
+                    <span className="font-mono font-bold text-emerald-800">
+                      {String(val)} {selectedReport.units || ''}
+                    </span>
+                  </div>
+                ))}
               </div>
 
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
-                <p className="font-bold mb-0.5">Accredited Interpretation:</p>
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                <p className="font-semibold mb-0.5">Interpretation</p>
                 <p>{selectedReport.interpretation}</p>
               </div>
 
-              <div className="text-[11px] text-agri-muted">
-                <p className="italic">Limitations: {selectedReport.limitations}</p>
-              </div>
+              {selectedReport.limitations && (
+                <p className="text-[11px] text-slate-500">Limitations: {selectedReport.limitations}</p>
+              )}
 
-              <button
-                onClick={() => setSelectedReport(null)}
-                className="w-full mt-4 py-2 bg-agri-dark text-white rounded-lg font-semibold hover:bg-slate-900"
-              >
+              <button type="button" onClick={() => setSelectedReport(null)} className="saas-btn-primary w-full">
                 Close Report
               </button>
             </div>
@@ -178,19 +206,29 @@ export const FarmerLabRequestsView: React.FC = () => {
         </div>
       )}
 
-      {/* New Request Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-4">Submit Testing Request</h3>
-            <form onSubmit={handleCreate} className="space-y-3 text-xs">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-bold text-slate-900">Request Laboratory Test</h3>
+              <button type="button" onClick={() => setShowModal(false)} className="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {formError && (
+              <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 shrink-0" />
+                <span>{formError}</span>
+              </div>
+            )}
+            <form onSubmit={handleCreate} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Select Crop Cycle *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Crop Cycle *</label>
                 <select
                   required
                   value={form.crop_cycle_id}
-                  onChange={(e) => setForm({ ...form, crop_cycle_id: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  onChange={(e) => handleCropChange(e.target.value)}
+                  className="saas-input"
                 >
                   {crops.map((c) => (
                     <option key={c.crop_cycle_id} value={c.crop_cycle_id}>
@@ -201,45 +239,38 @@ export const FarmerLabRequestsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Testing Category *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Test Category *</label>
                 <select
                   value={form.request_type}
                   onChange={(e) => setForm({ ...form, request_type: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  className="saas-input"
                 >
-                  <option value="pesticide_residue_testing">Pesticide Residue Analysis (LC-MS/MS)</option>
-                  <option value="pest_identification">Pest & Insect Identification</option>
-                  <option value="disease_investigation">Disease & Fungal Investigation</option>
-                  <option value="soil_testing">Soil Chemistry & Fertility</option>
-                  <option value="water_testing">Irrigation Water Quality</option>
-                  <option value="nutrient_analysis">Leaf Tissue Nutrient Analysis</option>
+                  <option value="pesticide_residue_testing">Pesticide Residue Analysis</option>
+                  <option value="pest_identification">Pest Identification</option>
+                  <option value="disease_investigation">Disease Investigation</option>
+                  <option value="soil_testing">Soil Testing</option>
+                  <option value="water_testing">Water Quality Testing</option>
+                  <option value="nutrient_analysis">Leaf Nutrient Analysis</option>
                 </select>
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Description / Observations *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Description *</label>
                 <textarea
                   required
                   rows={3}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  placeholder="Detail symptoms, recent spray history, or pre-harvest compliance requirements"
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  placeholder="Describe symptoms or testing purpose"
+                  className="saas-input"
                 ></textarea>
               </div>
 
-              <div className="flex space-x-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
-                >
+              <div className="flex gap-2.5 pt-3">
+                <button type="button" onClick={() => setShowModal(false)} className="saas-btn-secondary flex-1">
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 bg-agri-primary text-white rounded-lg hover:bg-agri-dark font-semibold"
-                >
+                <button type="submit" className="saas-btn-primary flex-1">
                   Submit Request
                 </button>
               </div>
@@ -250,4 +281,3 @@ export const FarmerLabRequestsView: React.FC = () => {
     </div>
   );
 };
-

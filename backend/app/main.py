@@ -3,10 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 import os
+import sys
 import logging
 
 from app.core.config import settings
 from app.core.database import connect_db, disconnect_db, init_indexes
+from app.integrations.mdns_discovery import AgriBotDiscoveryManager
 from app.api.routers import (
     auth, farmers, fields, crop_cycles, products, purchases,
     applications, lab_requests, lab_reports, harvest, crop_listings,
@@ -26,9 +28,25 @@ async def lifespan(app: FastAPI):
     await connect_db()
     await init_indexes()
     os.makedirs(settings.FILE_STORAGE_PATH, exist_ok=True)
+
+    discovery_manager = None
+    supervised_externally = os.getenv("AGRIBOT_SUPERVISED_MDNS") == "1"
+    in_pytest = "pytest" in sys.modules or os.getenv("PYTEST_CURRENT_TEST") is not None
+    if settings.AGRIBOT_MDNS_ENABLED and not supervised_externally and not in_pytest:
+        try:
+            discovery_manager = AgriBotDiscoveryManager(
+                advertised_port=settings.AGRIBOT_DISCOVERY_PORT,
+                backend_port=settings.AGRIBOT_BACKEND_PORT,
+            )
+            discovery_manager.start()
+        except Exception as exc:
+            logger.warning("mDNS discovery did not start inside FastAPI lifespan: %s", exc)
+
     logger.info("Backend startup complete.")
     yield
     logger.info("Shutting down...")
+    if discovery_manager is not None:
+        discovery_manager.stop()
     await disconnect_db()
     logger.info("Backend shutdown complete.")
 

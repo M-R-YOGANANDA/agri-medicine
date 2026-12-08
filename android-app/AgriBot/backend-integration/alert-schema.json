@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agri-management.local/schemas/mobile-alert.schema.json",
+  "title": "AgriBot Agricultural Alert",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "farmer_id",
+    "alert_type",
+    "priority",
+    "status",
+    "title",
+    "message",
+    "created_at",
+    "requires_acknowledgment",
+    "acknowledged"
+  ],
+  "properties": {
+    "alert_id": {
+      "type": "string",
+      "minLength": 4,
+      "description": "Stable unique identifier used for client & push idempotency"
+    },
+    "farmer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field_id": {
+      "type": ["string", "null"]
+    },
+    "field_name": {
+      "type": ["string", "null"]
+    },
+    "crop_name": {
+      "type": ["string", "null"]
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "SPRAYING_SUITABLE",
+        "AVOID_SPRAYING",
+        "HEAVY_RAINFALL",
+        "HIGH_TEMPERATURE",
+        "PESTICIDE_REMINDER",
+        "FERTILIZER_REMINDER",
+        "PURCHASE_REQUIREMENT",
+        "PURCHASE_VERIFICATION_HOLD",
+        "PHI_RESTRICTION",
+        "PHI_COMPLETED",
+        "HARVEST_APPROACHING",
+        "HARVESTING_SUITABLE",
+        "RAIN_DURING_HARVEST",
+        "DISEASE_PEST_RISK",
+        "SOIL_TESTING_REMINDER",
+        "FAVORABLE_CROP_PRICE",
+        "LAB_REPORT_AVAILABLE"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["CRITICAL", "WARNING", "ADVISORY", "INFO"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "ACKNOWLEDGED", "EXPIRED", "CANCELLED"]
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "kn": { "type": "string" },
+        "en": { "type": "string" },
+        "hi": { "type": "string" },
+        "te": { "type": "string" }
+      },
+      "required": ["en"]
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "kn": { "type": "string" },
+        "en": { "type": "string" },
+        "hi": { "type": "string" },
+        "te": { "type": "string" }
+      },
+      "required": ["en"]
+    },
+    "voice_text": {
+      "type": "object",
+      "properties": {
+        "kn": { "type": "string" },
+        "en": { "type": "string" },
+        "hi": { "type": "string" },
+        "te": { "type": "string" }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "requires_acknowledgment": {
+      "type": "boolean"
+    },
+    "acknowledged": {
+      "type": "boolean"
+    },
+    "acknowledged_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "repeat_interval_minutes": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}

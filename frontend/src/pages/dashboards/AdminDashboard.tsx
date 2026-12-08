@@ -1,131 +1,299 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatCard } from '../../components/ui/StatCard';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { Users, ShieldCheck, AlertTriangle, Store, Sprout, History } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import {
+  Users,
+  UserCheck,
+  AlertTriangle,
+  Sprout,
+  Store,
+  FlaskConical,
+  ShoppingBag,
+  ShieldCheck,
+  History,
+  BookOpen,
+  Package,
+  RefreshCw,
+  ArrowRight,
+  Server,
+} from 'lucide-react';
 
 export const AdminDashboard: React.FC = () => {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const fetchDashboard = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const res = await api.get('/admin/dashboard');
+      setData(res.data);
+    } catch (err: any) {
+      setError(err.response?.data?.detail || 'Unable to load system governance metrics.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchAdminData = async () => {
-      try {
-        const res = await api.get('/admin/dashboard');
-        setData(res.data);
-      } catch (err) {
-        console.error('Error fetching admin dashboard:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchAdminData();
+    fetchDashboard();
   }, []);
 
   if (loading) {
-    return <div className="py-12 text-center text-agri-muted">Loading administrative console...</div>;
+    return <DashboardSkeleton />;
   }
 
-  const stats = data?.stats;
+  const stats = data?.stats || {};
+  const recentAudits: any[] = data?.recent_audits || [];
+  const systemStatus = data?.system_status || {};
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="System Administration & Regulatory Governance"
-        description="Pesticide standard enforcement, user authorization & comprehensive audit trail"
+        breadcrumbs={[{ label: 'Administration' }, { label: 'Governance Overview' }]}
+        title="Platform Governance & Compliance"
+        description="Oversee registered farmers, regulatory CIB&RC labels, residue standards, and system-wide audit logs."
+        action={
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800">
+              <Server className="w-3.5 h-3.5" />
+              System: {systemStatus.environment || 'active'} • DB:{' '}
+              {systemStatus.database || 'connected'}
+            </span>
+            <Link to="/admin/verifications" className="saas-btn-primary">
+              <UserCheck className="w-4 h-4" />
+              Verification Queue
+            </Link>
+          </div>
+        }
       />
 
+      {error && (
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-4">
+          <p className="text-sm text-red-700 font-medium">{error}</p>
+          <button
+            type="button"
+            onClick={fetchDashboard}
+            className="saas-btn-secondary py-1.5 px-3 text-xs"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Primary KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Farmers" value={stats?.total_farmers || 0} subtitle="Registered producers" icon={Users} color="primary" />
-        <StatCard title="Pending Verifications" value={stats?.pending_verifications || 0} subtitle="Document reviews" icon={ShieldCheck} color="warning" />
-        <StatCard title="Pending Area Changes" value={stats?.pending_area_changes || 0} subtitle="Crop failure claims" icon={AlertTriangle} color="error" />
-        <StatCard title="Registered Input Shops" value={stats?.registered_shops || 0} subtitle="Authorized retailers" icon={Store} color="info" />
+        <StatCard
+          title="Registered Farmers"
+          value={stats.total_farmers ?? 0}
+          subtitle={`${stats.approved_farmers ?? 0} approved accounts`}
+          icon={Users}
+          color="primary"
+        />
+        <StatCard
+          title="Pending Verifications"
+          value={stats.pending_verifications ?? 0}
+          subtitle="Farmer KYC submissions"
+          icon={UserCheck}
+          color={Number(stats.pending_verifications || 0) > 0 ? 'warning' : 'neutral'}
+        />
+        <StatCard
+          title="Area Change Petitions"
+          value={stats.pending_area_changes ?? 0}
+          subtitle="Crop loss adjustments pending"
+          icon={AlertTriangle}
+          color={Number(stats.pending_area_changes || 0) > 0 ? 'warning' : 'neutral'}
+        />
+        <StatCard
+          title="Active Crop Cycles"
+          value={stats.active_crop_cycles ?? 0}
+          subtitle="Live cultivation seasons tracked"
+          icon={Sprout}
+          color="info"
+        />
       </div>
 
-      {/* Grid: Pending Action Links and Audit Events */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Verification Action Panel */}
-        <div className="bg-white rounded-xl border border-agri-border p-5 shadow-xs flex flex-col justify-between">
+      {/* Secondary Operations Metrics */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="saas-card p-4 flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-agri-dark text-base mb-2">Priority Administrative Queues</h3>
-            <p className="text-xs text-agri-muted mb-4">Immediate reviewer authorization required for critical domain changes.</p>
-
-            <div className="space-y-2.5">
-              <Link
-                to="/admin/verifications"
-                className="flex items-center justify-between p-3 rounded-lg border border-agri-border bg-agri-surface/60 hover:bg-agri-surface transition-colors"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <ShieldCheck className="w-4 h-4 text-agri-primary" />
-                  <span className="text-sm font-semibold text-agri-text">Land & RTC Document Verifications</span>
-                </div>
-                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                  {stats?.pending_verifications || 0} Pending
-                </span>
-              </Link>
-
-              <Link
-                to="/admin/area-approvals"
-                className="flex items-center justify-between p-3 rounded-lg border border-agri-border bg-agri-surface/60 hover:bg-agri-surface transition-colors"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <AlertTriangle className="w-4 h-4 text-amber-600" />
-                  <span className="text-sm font-semibold text-agri-text">Crop Failure & Active Area Changes</span>
-                </div>
-                <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-xs font-bold">
-                  {stats?.pending_area_changes || 0} Pending
-                </span>
-              </Link>
-
-              <Link
-                to="/admin/standards"
-                className="flex items-center justify-between p-3 rounded-lg border border-agri-border bg-agri-surface/60 hover:bg-agri-surface transition-colors"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <Sprout className="w-4 h-4 text-agri-secondary" />
-                  <span className="text-sm font-semibold text-agri-text">FSSAI MRLs & Official Agricultural Standards</span>
-                </div>
-                <span className="text-xs text-agri-primary font-semibold">Manage &rarr;</span>
-              </Link>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Licensed Agri Shops
+            </p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">
+              {stats.registered_shops ?? 0}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+            <Store className="w-5 h-5" />
           </div>
         </div>
 
-        {/* Recent Audit Logs */}
-        <div className="bg-white rounded-xl border border-agri-border p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-2">
-              <History className="w-4 h-4 text-agri-muted" />
-              <h3 className="font-bold text-agri-dark text-base">Immutable Audit Trail</h3>
+        <div className="saas-card p-4 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Laboratory Cases
+            </p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">
+              {stats.total_lab_requests ?? 0}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+            <FlaskConical className="w-5 h-5" />
+          </div>
+        </div>
+
+        <div className="saas-card p-4 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Verified Harvest Lots
+            </p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">
+              {stats.active_listings ?? 0}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <ShoppingBag className="w-5 h-5" />
+          </div>
+        </div>
+      </div>
+
+      {/* Governance Workspaces + Live Audit Feed */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Governance Shortcuts */}
+        <section className="saas-card p-5 space-y-3">
+          <div className="pb-2 border-b border-slate-100">
+            <h2 className="text-sm font-bold text-slate-900">Administrative Modules</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Direct access to compliance &amp; registry controls
+            </p>
+          </div>
+
+          {[
+            {
+              to: '/admin/verifications',
+              title: 'Farmer Verifications',
+              desc: `${stats.pending_verifications ?? 0} submitted for approval`,
+              icon: UserCheck,
+            },
+            {
+              to: '/admin/area-approvals',
+              title: 'Area & Loss Approvals',
+              desc: `${stats.pending_area_changes ?? 0} adjustment petitions pending`,
+              icon: ShieldCheck,
+            },
+            {
+              to: '/admin/products',
+              title: 'Products & CIB&RC Labels',
+              desc: 'Manage approved formulations & rates',
+              icon: Package,
+            },
+            {
+              to: '/admin/standards',
+              title: 'FSSAI & MRL Standards',
+              desc: 'Configure crop residue limits & PHIs',
+              icon: BookOpen,
+            },
+            {
+              to: '/admin/users',
+              title: 'Account & Role Directory',
+              desc: 'Provision staff, lab & shop accounts',
+              icon: Users,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-colors group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-emerald-100 group-hover:text-emerald-800 flex items-center justify-center shrink-0 transition-colors">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-900 truncate">{item.title}</p>
+                    <p className="text-[11px] text-slate-500 truncate">{item.desc}</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0" />
+              </Link>
+            );
+          })}
+        </section>
+
+        {/* Recent Audit Trail */}
+        <section className="lg:col-span-2 saas-card overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <History className="w-4 h-4 text-emerald-700" />
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">Recent Audit Events</h2>
+                <p className="text-xs text-slate-500">
+                  Immutable log of governance &amp; registry actions
+                </p>
+              </div>
             </div>
-            <Link to="/admin/audit-logs" className="text-xs font-semibold text-agri-primary hover:underline">
-              Full Logs
+            <Link
+              to="/admin/audit-logs"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+            >
+              Full audit log <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          {!data?.recent_audits || data.recent_audits.length === 0 ? (
-            <EmptyState title="No audit events yet" description="All domain actions generate immutable audit records." />
-          ) : (
-            <div className="space-y-2 max-h-72 overflow-y-auto">
-              {data.recent_audits.map((a: any) => (
-                <div key={a.id} className="p-2.5 rounded-lg border border-agri-border text-xs bg-agri-surface/30">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-agri-dark capitalize">{a.action.replace(/_/g, ' ')}</span>
-                    <span className="text-[10px] text-agri-muted font-mono">{new Date(a.created_at).toLocaleTimeString()}</span>
-                  </div>
-                  <p className="text-agri-muted mt-0.5">
-                    Actor: <span className="font-semibold">{a.actor_role}</span> &bull; Target: {a.entity_type} ({a.entity_id})
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+          <div className="p-5">
+            {recentAudits.length === 0 ? (
+              <EmptyState
+                icon={History}
+                title="No audit events logged yet"
+                description="Administrative decisions, verifications, and label updates appear here."
+              />
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="saas-table-head">
+                      <th className="py-2.5 px-3">Action</th>
+                      <th className="py-2.5 px-3">Actor Role</th>
+                      <th className="py-2.5 px-3">Target Entity</th>
+                      <th className="py-2.5 px-3">Timestamp</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-xs">
+                    {recentAudits.slice(0, 8).map((log, idx) => (
+                      <tr key={log._id || log.id || idx} className="hover:bg-slate-50/70">
+                        <td className="py-3 px-3 font-semibold text-slate-900 capitalize whitespace-nowrap">
+                          {String(log.action || 'event').replace(/_/g, ' ')}
+                        </td>
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <StatusBadge status={log.actor_role || 'system'} />
+                        </td>
+                        <td className="py-3 px-3 font-mono text-slate-600 whitespace-nowrap">
+                          {log.entity_type} • {String(log.entity_id || '').slice(0, 12)}
+                        </td>
+                        <td className="py-3 px-3 text-slate-500 whitespace-nowrap">
+                          {log.created_at
+                            ? new Date(log.created_at).toLocaleString()
+                            : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </div>
   );
 };
-

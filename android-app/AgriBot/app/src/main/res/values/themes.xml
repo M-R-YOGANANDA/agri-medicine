@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.AgriBot" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/agri_green_dark</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+    </style>
+</resources>

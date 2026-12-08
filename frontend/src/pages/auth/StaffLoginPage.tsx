@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/AuthContext';
-import { Briefcase, ArrowLeft, Lock, Mail, ShieldAlert } from 'lucide-react';
+import { RoleLoginLayout } from '../../components/ui/RoleLoginLayout';
+import { Briefcase } from 'lucide-react';
 
 export const StaffLoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -30,91 +31,23 @@ export const StaffLoginPage: React.FC = () => {
     }
   };
 
-  const autofillDemo = () => {
-    setIdentifier('staff@agri.local');
-    setPassword('Staff@123456');
-  };
-
   return (
-    <div className="min-h-screen bg-agri-bg flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl border border-agri-border shadow-md p-8">
-        <Link to="/" className="inline-flex items-center space-x-1.5 text-xs font-semibold text-agri-muted hover:text-agri-primary mb-6">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Role Selection</span>
-        </Link>
-
-        <div className="flex items-center space-x-3 mb-6">
-          <div className="w-12 h-12 rounded-xl bg-emerald-800 text-white flex items-center justify-center shadow-sm">
-            <Briefcase className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-agri-dark">Agricultural Staff Login</h1>
-            <p className="text-xs text-agri-muted">Field inspections, failure reviews & expert guidance</p>
-          </div>
-        </div>
-
-        {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-agri-error flex items-start space-x-2">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-agri-text mb-1">
-              Staff Official Email
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-agri-muted absolute left-3 top-3" />
-              <input
-                type="text"
-                required
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="staff@agri.local"
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-agri-border focus:outline-none focus:border-agri-primary focus:ring-1 focus:ring-agri-primary"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-agri-text mb-1">
-              Account Password
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-agri-muted absolute left-3 top-3" />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-agri-border focus:outline-none focus:border-agri-primary focus:ring-1 focus:ring-agri-primary"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-50"
-          >
-            {loading ? 'Authenticating...' : 'Sign In as Staff'}
-          </button>
-        </form>
-
-        <div className="mt-6 pt-4 border-t border-agri-border flex items-center justify-between text-xs">
-          <span className="text-agri-muted">Field Agronomist Portal</span>
-          <button
-            onClick={autofillDemo}
-            className="text-xs text-emerald-800 hover:underline font-semibold"
-          >
-            Quick Login
-          </button>
-        </div>
-      </div>
-    </div>
+    <RoleLoginLayout
+      roleTitle="Agricultural Officer Login"
+      roleSubtitle="Field inspections, failure reviews & spray guidance"
+      identifierLabel="Officer Email or Phone"
+      identifierPlaceholder="Enter officer email or phone"
+      passwordLabel="Password"
+      submitLabel="Sign In as Officer"
+      footerLabel="Agricultural Officer Portal"
+      roleIcon={Briefcase}
+      identifier={identifier}
+      password={password}
+      error={error}
+      loading={loading}
+      onIdentifierChange={setIdentifier}
+      onPasswordChange={setPassword}
+      onSubmit={handleSubmit}
+    />
   );
 };
-

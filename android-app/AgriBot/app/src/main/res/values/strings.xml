@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgriBot</string>
+    <string name="app_tagline">Your Farm. Your Language. Your Alerts.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Farmer Login</string>
+    <string name="login_subtitle">Sign in with your farm account</string>
+    <string name="login_username_label">Email or Phone Number</string>
+    <string name="login_username_hint">Enter registered email or phone</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_hint">Enter your password</string>
+    <string name="login_select_language">Choose Your Language</string>
+    <string name="login_button">LOGIN</string>
+    <string name="login_loading">Signing in…</string>
+    <string name="login_error_empty">Please enter your username and password.</string>
+    <string name="login_error_invalid">Wrong phone, email, or password. Please check and try again.</string>
+    <string name="login_error_network">No internet connection. Connect to Wi-Fi or mobile data to sign in.</string>
+    <string name="login_error_server">Backend unavailable (connection refused). Make sure the server is running.</string>
+    <string name="login_error_timeout">Request timed out while waiting for the server. Please try again.</string>
+    <string name="login_error_bad_request">Invalid login request (400). Check your email or phone format.</string>
+    <string name="login_error_forbidden">Permission denied (403). Your account cannot access this app.</string>
+    <string name="login_error_not_found">Login endpoint not found (404). Check the server URL and API path.</string>
+    <string name="login_error_validation">Request validation failed (422). Check your login details.</string>
+    <string name="login_error_backend">Backend server error (500). Please try again shortly.</string>
+    <string name="login_error_json_parse">Server response format mismatch. Update app or check backend API.</string>
+    <string name="login_error_inactive">Your farmer account is not active. Please call Customer Care.</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_greeting">Namaste, Farmer</string>
+    <string name="dashboard_greeting_named">Namaste, %1$s</string>
+    <string name="dashboard_active_alerts_count">%1$d Active Alerts</string>
+    <string name="dashboard_no_active_alerts">All clear. No active alerts right now.</string>
+    <string name="dashboard_no_alerts_sub">AgriBot will notify and speak automatically when new farm instructions arrive.</string>
+    <string name="dashboard_offline_banner">Phone is offline. Showing saved alerts. Acknowledgements will sync when online.</string>
+    <string name="dashboard_session_expired">Session expired. Please sign in again.</string>
+    <string name="dashboard_logout">Sign Out</string>
+    <string name="dashboard_refresh">Refresh</string>
+    <string name="dashboard_pending_sync">Saved offline · Will sync</string>
+    <string name="dashboard_acknowledged_badge">Acknowledged</string>
+    <string name="dashboard_ack_button">I Heard</string>
+    <string name="dashboard_listen_button">Listen Again</string>
+    <string name="dashboard_crop_field_label">%1$s · %2$s</string>
+    <string name="dashboard_crop_only_label">Crop: %1$s</string>
+    <string name="dashboard_field_only_label">Field: %1$s</string>
+
+    <!-- TTS Status & Permissions -->
+    <string name="tts_missing_banner">Voice pack for %1$s is not installed on this phone. Alerts will still appear on screen.</string>
+    <string name="tts_install_button">Install Voice</string>
+    <string name="notification_permission_banner">Allow notifications so AgriBot can alert you automatically.</string>
+    <string name="notification_allow_button">Allow Alerts</string>
+
+    <!-- Contact Actions -->
+    <string name="contact_customer_care">Customer Care</string>
+    <string name="contact_immediate_help">Immediate Assistance</string>
+    <string name="contact_unavailable">Number not configured</string>
+    <string name="contact_dialer_error">No phone app found on this device.</string>
+
+    <!-- Automatic Backend Discovery & Reconnection -->
+    <string name="conn_searching">Searching for farm server on Wi-Fi…</string>
+    <string name="conn_server_found">Farm server found. Verifying connection…</string>
+    <string name="conn_connecting">Connecting to farm server…</string>
+    <string name="conn_connected">Connected to farm server</string>
+    <string name="conn_reconnecting">Network changed. Reconnecting to farm server…</string>
+    <string name="conn_unavailable_no_wifi">Phone Wi-Fi or network is disconnected. Connect to the same Wi-Fi as your farm computer.</string>
+    <string name="conn_unavailable_not_found">Farm server not found on this Wi-Fi. Make sure start_agribot_backend.bat is running and both devices share the same Wi-Fi.</string>
+    <string name="conn_unavailable_blocked">Server found on Wi-Fi, but port 3001 is blocked. Check Windows Firewall or router client isolation.</string>
+    <string name="conn_unavailable_mismatch">Found an incompatible service on this network. Make sure AgriBot backend is running.</string>
+    <string name="conn_retry_button">Retry</string>
+    <string name="conn_manual_toggle">Troubleshooting: Enter Server URL</string>
+    <string name="conn_manual_hint">e.g. http://192.168.1.5:3001</string>
+    <string name="conn_manual_connect">Connect</string>
+    <string name="conn_manual_invalid">Please enter a valid http/https address (HTTPS in release).</string>
+
+    <!-- Priority Labels -->
+    <string name="priority_critical">URGENT STOP</string>
+    <string name="priority_warning">WARNING</string>
+    <string name="priority_advisory">GOOD NEWS</string>
+    <string name="priority_info">INFORMATION</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_critical_name">Urgent Farm Warnings</string>
+    <string name="channel_critical_desc">Critical harvesting locks and emergency crop alerts</string>
+    <string name="channel_warning_name">Weather &amp; Spray Warnings</string>
+    <string name="channel_warning_desc">Rain, wind, spray reminders, and verification warnings</string>
+    <string name="channel_advisory_name">Farm Advisories &amp; Reports</string>
+    <string name="channel_advisory_desc">Suitable windows, soil reminders, prices, and lab reports</string>
+
+    <!-- 16 Agricultural Alerts: Titles -->
+    <string name="alert_title_spraying_suitable">Spraying conditions are suitable</string>
+    <string name="alert_title_avoid_spraying">Do not spray now</string>
+    <string name="alert_title_heavy_rainfall">Heavy rain expected</string>
+    <string name="alert_title_high_temperature">High temperature warning</string>
+    <string name="alert_title_pesticide_reminder">Pesticide application reminder</string>
+    <string name="alert_title_fertilizer_reminder">Fertilizer application reminder</string>
+    <string name="alert_title_purchase_requirement">Approved product purchase required</string>
+    <string name="alert_title_purchase_hold">Purchase verification on hold</string>
+    <string name="alert_title_phi_restriction">Harvesting not allowed</string>
+    <string name="alert_title_phi_completed">Waiting period completed</string>
+    <string name="alert_title_harvest_approaching">Harvest date approaching</string>
+    <string name="alert_title_harvesting_suitable">Suitable harvesting period</string>
+    <string name="alert_title_rain_during_harvest">Rain expected during harvesting</string>
+    <string name="alert_title_disease_pest_risk">Crop inspection required</string>
+    <string name="alert_title_soil_testing">Soil testing reminder</string>
+    <string name="alert_title_favorable_price">Good crop selling price</string>
+    <string name="alert_title_lab_report">Laboratory report available</string>
+
+    <!-- 16 Agricultural Alerts: Short Messages -->
+    <string name="alert_msg_spraying_suitable">Weather is calm. Check the product label instructions before spraying.</string>
+    <string name="alert_msg_avoid_spraying">Rain or wind makes spraying unsafe right now. Wait for better weather.</string>
+    <string name="alert_msg_heavy_rainfall">Heavy rain is expected in your area. Protect crops and avoid chemical sprays.</string>
+    <string name="alert_msg_high_temperature">Very hot weather expected. Spray early morning or evening only if allowed by label.</string>
+    <string name="alert_msg_pesticide_reminder">A planned pesticide spray is coming up. Follow approved label instructions.</string>
+    <string name="alert_msg_fertilizer_reminder">A planned fertilizer dose is coming up for your crop.</string>
+    <string name="alert_msg_purchase_requirement">Record your verified agricultural shop purchase before applying the input.</string>
+    <string name="alert_msg_purchase_hold">Your input purchase is pending verification. Do not apply until approved.</string>
+    <string name="alert_msg_phi_restriction">Do not harvest yet. The pesticide safety waiting period is still active.</string>
+    <string name="alert_msg_phi_completed">The pesticide waiting period has ended. Still verify crop checks and lab rules.</string>
+    <string name="alert_msg_harvest_approaching">Your harvest date is close. Check crop maturity and safety waiting days.</string>
+    <string name="alert_msg_harvesting_suitable">Weather looks good for harvest. Confirm maturity and safety checks first.</string>
+    <string name="alert_msg_rain_during_harvest">Rain is forecast near harvest time. Review your harvest plan.</string>
+    <string name="alert_msg_disease_pest_risk">Please inspect leaves and stems carefully for pests or disease signs.</string>
+    <string name="alert_msg_soil_testing">Soil testing schedule is near. Collect soil samples for lab check.</string>
+    <string name="alert_msg_favorable_price">Crop market price reached your target range.</string>
+    <string name="alert_msg_lab_report">Your crop lab report is ready. Check official clearance before selling.</string>
+
+    <!-- Enhanced UI Section & Status Copy -->
+    <string name="login_welcome_badge">Farmer Voice Alert Portal</string>
+    <string name="dashboard_alerts_section">Farm Alerts</string>
+    <string name="dashboard_assistance_section">Support &amp; Assistance</string>
+    <string name="dashboard_syncing_alerts">Checking for farm alerts…</string>
+    <string name="dashboard_voice_speaking">Speaking…</string>
+    <string name="dashboard_online_status">Online</string>
+    <string name="dashboard_offline_status">Offline</string>
+    <string name="contact_tap_to_call">Tap to call</string>
+</resources>

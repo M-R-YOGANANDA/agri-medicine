@@ -37,6 +37,10 @@ class Settings(BaseSettings):
 
     ALLOWED_ORIGINS: Union[List[str], str] = ["http://localhost:3001", "http://localhost:5173"]
 
+    AGRIBOT_MDNS_ENABLED: bool = True
+    AGRIBOT_DISCOVERY_PORT: int = 3001
+    AGRIBOT_BACKEND_PORT: int = 8000
+
     MAX_UPLOAD_SIZE_MB: int = 50
     ALLOWED_IMAGE_TYPES: Union[List[str], str] = ["image/jpeg", "image/png", "image/webp"]
     ALLOWED_DOCUMENT_TYPES: Union[List[str], str] = ["application/pdf", "image/jpeg", "image/png"]

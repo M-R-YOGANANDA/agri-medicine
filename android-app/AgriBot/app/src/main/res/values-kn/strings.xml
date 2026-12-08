@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ಅಗ್ರಿಬಾಟ್</string>
+    <string name="app_tagline">ನಿಮ್ಮ ಹೊಲ. ನಿಮ್ಮ ಭಾಷೆ. ನಿಮ್ಮ ಎಚ್ಚರಿಕೆಗಳು.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">ರೈತರ ಲಾಗಿನ್</string>
+    <string name="login_subtitle">ನಿಮ್ಮ ಕೃಷಿ ಖಾತೆಯಿಂದ ಒಳಗೆ ಬನ್ನಿ</string>
+    <string name="login_username_label">ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</string>
+    <string name="login_username_hint">ನೋಂದಾಯಿತ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್ ಹಾಕಿ</string>
+    <string name="login_password_label">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="login_password_hint">ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಹಾಕಿ</string>
+    <string name="login_select_language">ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ</string>
+    <string name="login_button">ಲಾಗಿನ್ ಮಾಡಿ</string>
+    <string name="login_loading">ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="login_error_empty">ದಯವಿಟ್ಟು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹಾಕಿ.</string>
+    <string name="login_error_invalid">ಫೋನ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="login_error_network">ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ. ಲಾಗಿನ್ ಆಗಲು ಇಂಟರ್ನೆಟ್ ಆನ್ ಮಾಡಿ.</string>
+    <string name="login_error_server">ಸರ್ವರ್ ಸಂಪರ್ಕ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="login_error_timeout">ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಸಮಯ ಮೀರಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="login_error_bad_request">ತಪ್ಪಾದ ವಿನಂತಿ (400). ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="login_error_forbidden">ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ (403). ಗ್ರಾಹಕ ಸೇವೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="login_error_not_found">ಲಾಗಿನ್ ವಿಳಾಸ ಸಿಗಲಿಲ್ಲ (404). ಸರ್ವರ್ ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="login_error_validation">ಮಾಹಿತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ (422). ದಯವಿಟ್ಟು ವಿವರಗಳನ್ನು ನೋಡಿ.</string>
+    <string name="login_error_backend">ಸರ್ವರ್ ದೋಷ (500). ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="login_error_json_parse">ಸರ್ವರ್ ಉತ್ತರ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸರ್ವರ್ ಆವೃತ್ತಿ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="login_error_inactive">ನಿಮ್ಮ ಖಾತೆ ಸಕ್ರಿಯವಾಗಿಲ್ಲ. ಗ್ರಾಹಕ ಸೇವೆಗೆ ಕರೆ ಮಾಡಿ.</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_greeting">ನಮಸ್ಕಾರ, ರೈತ ಬಂಧು</string>
+    <string name="dashboard_greeting_named">ನಮಸ್ಕಾರ, %1$s</string>
+    <string name="dashboard_active_alerts_count">%1$d ಸಕ್ರಿಯ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="dashboard_no_active_alerts">ಎಲ್ಲಾ ಸುರಕ್ಷಿತವಾಗಿದೆ. ಈಗ ಯಾವುದೇ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.</string>
+    <string name="dashboard_no_alerts_sub">ಹೊಸ ಕೃಷಿ ಸೂಚನೆ ಬಂದಾಗ ಅಗ್ರಿಬಾಟ್ ತಾನಾಗಿಯೇ ಧ್ವನಿಯ ಮೂಲಕ ತಿಳಿಸುತ್ತದೆ.</string>
+    <string name="dashboard_offline_banner">ಫೋನ್ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ. ಹಳೆಯ ಎಚ್ಚರಿಕೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ. ನೆಟ್‌ವರ್ಕ್ ಬಂದಾಗ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.</string>
+    <string name="dashboard_session_expired">ಲಾಗಿನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗಿನ್ ಆಗಿ.</string>
+    <string name="dashboard_logout">ಹೊರಗೆ ಹೋಗಿ</string>
+    <string name="dashboard_refresh">ರಿಫ್ರೆಶ್</string>
+    <string name="dashboard_pending_sync">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ · ಸಿಂಕ್ ಆಗಲಿದೆ</string>
+    <string name="dashboard_acknowledged_badge">ಕೇಳಲಾಗಿದೆ</string>
+    <string name="dashboard_ack_button">ಕೇಳಿದೆ</string>
+    <string name="dashboard_listen_button">ಮತ್ತೆ ಕೇಳಿ</string>
+    <string name="dashboard_crop_field_label">%1$s · %2$s</string>
+    <string name="dashboard_crop_only_label">ಬೆಳೆ: %1$s</string>
+    <string name="dashboard_field_only_label">ಹೊಲ: %1$s</string>
+
+    <!-- TTS Status & Permissions -->
+    <string name="tts_missing_banner">ಈ ಫೋನ್‌ನಲ್ಲಿ %1$s ಧ್ವನಿ ಪ್ಯಾಕ್ ಇಲ್ಲ. ಪರದೆಯ ಮೇಲೆ ಎಚ್ಚರಿಕೆಗಳು ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="tts_install_button">ಧ್ವನಿ ಹಾಕಿ</string>
+    <string name="notification_permission_banner">ಅಗ್ರಿಬಾಟ್ ತಾನಾಗಿಯೇ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿ ನೀಡಿ.</string>
+    <string name="notification_allow_button">ಅನುಮತಿ ನೀಡಿ</string>
+
+    <!-- Contact Actions -->
+    <string name="contact_customer_care">ಗ್ರಾಹಕ ಸೇವೆ</string>
+    <string name="contact_immediate_help">ತುರ್ತು ಸಹಾಯ</string>
+    <string name="contact_unavailable">ಸಂಖ್ಯೆ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="contact_dialer_error">ಈ ಫೋನ್‌ನಲ್ಲಿ ಕರೆ ಮಾಡುವ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ.</string>
+
+    <!-- Automatic Backend Discovery & Reconnection -->
+    <string name="conn_searching">ವೈ-ಫೈನಲ್ಲಿ ಕೃಷಿ ಸರ್ವರ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ…</string>
+    <string name="conn_server_found">ಸರ್ವರ್ ಸಿಕ್ಕಿದೆ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="conn_connecting">ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ…</string>
+    <string name="conn_connected">ಕೃಷಿ ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕವಾಗಿದೆ</string>
+    <string name="conn_reconnecting">ನೆಟ್‌ವರ್ಕ್ ಬದಲಾಗಿದೆ. ಮತ್ತೆ ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ…</string>
+    <string name="conn_unavailable_no_wifi">ವೈ-ಫೈ ಅಥವಾ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ. ಕಂಪ್ಯೂಟರ್ ಇರುವ ಅದೇ ವೈ-ಫೈಗೆ ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="conn_unavailable_not_found">ಈ ವೈ-ಫೈನಲ್ಲಿ ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ start_agribot_backend.bat ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ನೋಡಿ.</string>
+    <string name="conn_unavailable_blocked">ಸರ್ವರ್ ಸಿಕ್ಕಿದೆ ಆದರೆ ಪೋರ್ಟ್ 3001 ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ವಿಂಡೋಸ್ ಫೈರ್‌ವಾಲ್ ಅಥವಾ ವೈ-ಫೈ ಸೆಟ್ಟಿಂಗ್ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="conn_unavailable_mismatch">ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಅಗ್ರಿಬಾಟ್ ಸರ್ವರ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.</string>
+    <string name="conn_retry_button">ಮತ್ತೆ ಹುಡುಕಿ</string>
+    <string name="conn_manual_toggle">ತೊಂದರೆ ಪರಿಹಾರ: ಸರ್ವರ್ ವಿಳಾಸ ಹಾಕಿ</string>
+    <string name="conn_manual_hint">ಉದಾ: http://192.168.1.5:3001</string>
+    <string name="conn_manual_connect">ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="conn_manual_invalid">ದಯವಿಟ್ಟು ಸರಿಯಾದ http/https ವಿಳಾಸ ಹಾಕಿ.</string>
+
+    <!-- Priority Labels -->
+    <string name="priority_critical">ಅತ್ಯಂತ ತುರ್ತು</string>
+    <string name="priority_warning">ಎಚ್ಚರಿಕೆ</string>
+    <string name="priority_advisory">ಉತ್ತಮ ಸಮಯ</string>
+    <string name="priority_info">ಮಾಹಿತಿ</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_critical_name">ತುರ್ತು ಕೃಷಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="channel_critical_desc">ಕೊಯ್ಲು ನಿರ್ಬಂಧ ಮತ್ತು ತುರ್ತು ಬೆಳೆ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="channel_warning_name">ಹವಾಮಾನ ಮತ್ತು ಸಿಂಪಡಣೆ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="channel_warning_desc">ಮಳೆ, ಗಾಳಿ ಮತ್ತು ಔಷಧ ಸಿಂಪಡಣೆ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="channel_advisory_name">ಕೃಷಿ ಸಲಹೆಗಳು ಮತ್ತು ವರದಿಗಳು</string>
+    <string name="channel_advisory_desc">ಕೊಯ್ಲು ಸಮಯ, ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮತ್ತು ಲ್ಯಾಬ್ ವರದಿಗಳು</string>
+
+    <!-- 16 Agricultural Alerts: Titles -->
+    <string name="alert_title_spraying_suitable">ಸಿಂಪಡಣೆಗೆ ಅನುಕೂಲಕರ ಸಮಯ</string>
+    <string name="alert_title_avoid_spraying">ಈಗ ಸಿಂಪಡಣೆ ಮಾಡಬೇಡಿ</string>
+    <string name="alert_title_heavy_rainfall">ಭಾರೀ ಮಳೆ ಎಚ್ಚರಿಕೆ</string>
+    <string name="alert_title_high_temperature">ಹೆಚ್ಚು ಬಿಸಿಲಿನ ಎಚ್ಚರಿಕೆ</string>
+    <string name="alert_title_pesticide_reminder">ಕೀಟನಾಶಕ ಸಿಂಪಡಣೆ ನೆನಪು</string>
+    <string name="alert_title_fertilizer_reminder">ರಸಗೊಬ್ಬರ ಹಾಕುವ ನೆನಪು</string>
+    <string name="alert_title_purchase_requirement">ಅನುಮೋದಿತ ಖರೀದಿ ಅಗತ್ಯವಿದೆ</string>
+    <string name="alert_title_purchase_hold">ಖರೀದಿ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ</string>
+    <string name="alert_title_phi_restriction">ಈಗ ಕೊಯ್ಲು ಮಾಡಬೇಡಿ</string>
+    <string name="alert_title_phi_completed">ಕಾಯುವ ಅವಧಿ ಮುಗಿದಿದೆ</string>
+    <string name="alert_title_harvest_approaching">ಕೊಯ್ಲು ದಿನಾಂಕ ಹತ್ತಿರವಾಗಿದೆ</string>
+    <string name="alert_title_harvesting_suitable">ಕೊಯ್ಲು ಮಾಡಲು ಒಳ್ಳೆಯ ಸಮಯ</string>
+    <string name="alert_title_rain_during_harvest">ಕೊಯ್ಲು ಸಮಯದಲ್ಲಿ ಮಳೆ ಸಾಧ್ಯತೆ</string>
+    <string name="alert_title_disease_pest_risk">ಬೆಳೆ ಪರೀಕ್ಷೆ ಮಾಡಿ</string>
+    <string name="alert_title_soil_testing">ಮಣ್ಣು ಪರೀಕ್ಷೆ ನೆನಪು</string>
+    <string name="alert_title_favorable_price">ಬೆಳೆಗೆ ಉತ್ತಮ ಬೆಲೆ ಇದೆ</string>
+    <string name="alert_title_lab_report">ಲ್ಯಾಬ್ ವರದಿ ಬಂದಿದೆ</string>
+
+    <!-- 16 Agricultural Alerts: Short Messages -->
+    <string name="alert_msg_spraying_suitable">ಹವಾಮಾನ ಸರಿಯಾಗಿದೆ. ಸಿಂಪಡಿಸುವ ಮೊದಲು ಬಾಟಲಿ ಮೇಲಿನ ಸೂಚನೆ ನೋಡಿ.</string>
+    <string name="alert_msg_avoid_spraying">ಮಳೆ ಅಥವಾ ಗಾಳಿ ಇರುವುದರಿಂದ ಈಗ ಔಷಧಿ ಸಿಂಪಡಿಸಬೇಡಿ.</string>
+    <string name="alert_msg_heavy_rainfall">ನಿಮ್ಮ ಭಾಗದಲ್ಲಿ ಭಾರೀ ಮಳೆ ಬರಬಹುದು. ಬೆಳೆ ರಕ್ಷಿಸಿ, ಸಿಂಪಡಣೆ ಬೇಡ.</string>
+    <string name="alert_msg_high_temperature">ಬಿಸಿಲು ತುಂಬಾ ಹೆಚ್ಚಿದೆ. ಲೇಬಲ್ ಸೂಚನೆಯಂತೆ ಬೆಳಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಮಾತ್ರ ಬಳಸಿ.</string>
+    <string name="alert_msg_pesticide_reminder">ನಿಗದಿತ ಕೀಟನಾಶಕ ಸಿಂಪಡಣೆ ಸಮಯ ಬಂದಿದೆ. ಲೇಬಲ್ ನಿಯಮ ಪಾಲಿಸಿ.</string>
+    <string name="alert_msg_fertilizer_reminder">ನಿಮ್ಮ ಬೆಳೆಗೆ ರಸಗೊಬ್ಬರ ಹಾಕುವ ಸಮಯ ಹತ್ತಿರದಲ್ಲಿದೆ.</string>
+    <string name="alert_msg_purchase_requirement">ಬಳಸುವ ಮೊದಲು ಕೃಷಿ ಅಂಗಡಿಯ ಖರೀದಿ ವಿವರವನ್ನು ದಾಖಲಿಸಿ.</string>
+    <string name="alert_msg_purchase_hold">ಖರೀದಿ ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ. ಅನುಮೋದನೆ ಸಿಗುವವರೆಗೆ ಬಳಸಬೇಡಿ.</string>
+    <string name="alert_msg_phi_restriction">ಈಗ ಬೆಳೆ ಕೊಯ್ಲು ಮಾಡಬೇಡಿ. ಕೀಟನಾಶಕ ಕಾಯುವ ದಿನಗಳು ಇನ್ನೂ ಮುಗಿದಿಲ್ಲ.</string>
+    <string name="alert_msg_phi_completed">ಕಾಯುವ ದಿನಗಳು ಮುಗಿದಿವೆ. ಆದರೂ ಮಾರಾಟಕ್ಕೂ ಮುನ್ನ ಇತರ ಲ್ಯಾಬ್ ನಿಯಮ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="alert_msg_harvest_approaching">ಕೊಯ್ಲು ದಿನ ಹತ್ತಿರ ಬಂದಿದೆ. ಬೆಳೆ ಪಕ್ವತೆ ಮತ್ತು ಕಾಯುವ ಅವಧಿ ನೋಡಿ.</string>
+    <string name="alert_msg_harvesting_suitable">ಕೊಯ್ಲು ಮಾಡಲು ಹವಾಮಾನ ಚೆನ್ನಾಗಿದೆ. ಮೊದಲು ಬೆಳೆ ಮತ್ತು ಸುರಕ್ಷತಾ ದಿನಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="alert_msg_rain_during_harvest">ಕೊಯ್ಲು ಸಮಯದಲ್ಲಿ ಮಳೆ ಬರುವ ಸಾಧ್ಯತೆ ಇದೆ. ನಿಮ್ಮ ಯೋಜನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="alert_msg_disease_pest_risk">ಬೆಳೆಯ ಎಲೆ ಮತ್ತು ಕಾಂಡಗಳಲ್ಲಿ ಹುಳು ಅಥವಾ ರೋಗದ ಲಕ್ಷಣ ಇದೆಯೇ ನೋಡಿ.</string>
+    <string name="alert_msg_soil_testing">ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮಾಡಿಸುವ ಸಮಯ ಬಂದಿದೆ. ಮಣ್ಣಿನ ಮಾದರಿ ಸಂಗ್ರಹಿಸಿ.</string>
+    <string name="alert_msg_favorable_price">ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ನಿಮ್ಮ ಬೆಳೆಗೆ ಉತ್ತಮ ಬೆಲೆ ಸಿಗುತ್ತಿದೆ.</string>
+    <string name="alert_msg_lab_report">ನಿಮ್ಮ ಬೆಳೆಯ ಲ್ಯಾಬ್ ವರದಿ ಸಿದ್ಧವಾಗಿದೆ. ಮಾರಾಟಕ್ಕೂ ಮುನ್ನ ಅಧಿಕೃತ ಅನುಮೋದನೆ ನೋಡಿ.</string>
+
+    <!-- Enhanced UI Section & Status Copy -->
+    <string name="login_welcome_badge">ರೈತರ ಧ್ವನಿ ಎಚ್ಚರಿಕೆ ಪೋರ್ಟಲ್</string>
+    <string name="dashboard_alerts_section">ಕೃಷಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="dashboard_assistance_section">ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ</string>
+    <string name="dashboard_syncing_alerts">ಕೃಷಿ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="dashboard_voice_speaking">ಧ್ವನಿ ಓದುತ್ತಿದೆ…</string>
+    <string name="dashboard_online_status">ಆನ್‌ಲೈನ್</string>
+    <string name="dashboard_offline_status">ಆಫ್‌ಲೈನ್</string>
+    <string name="contact_tap_to_call">ಕರೆ ಮಾಡಲು ಒತ್ತಿ</string>
+</resources>

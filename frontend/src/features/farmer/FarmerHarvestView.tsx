@@ -3,7 +3,8 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { Calendar, AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { AlertTriangle, CheckCircle2, Clock, Calendar } from 'lucide-react';
 
 export const FarmerHarvestView: React.FC = () => {
   const [crops, setCrops] = useState<any[]>([]);
@@ -58,7 +59,7 @@ export const FarmerHarvestView: React.FC = () => {
       if (res.data.phi_violations && res.data.phi_violations.length > 0) {
         setPhiNotice(res.data.phi_violations);
       } else {
-        alert('Harvest estimate updated successfully!');
+        alert('Harvest estimate updated.');
       }
       selectCrop(selectedCrop);
     } catch (err: any) {
@@ -76,131 +77,132 @@ export const FarmerHarvestView: React.FC = () => {
         quantity_unit: 'quintals',
       });
       if (res.data.confirmed) {
-        alert('Harvest officially confirmed and recorded in crop history!');
+        alert('Harvest confirmed and recorded.');
         fetchCrops();
       } else {
-        alert('Cannot harvest: Mandatory Pre-Harvest Interval (PHI) restriction is active!');
+        alert('Cannot confirm harvest while a Pre-Harvest Interval (PHI) waiting period is active.');
       }
     } catch (err: any) {
       alert(err.response?.data?.error?.message || 'Failed to confirm harvest');
     }
   };
 
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Harvest Date Tracking & Pre-Harvest Intervals (PHI)"
-        description="Verify mandatory pre-harvest chemical waiting periods before scheduling or confirming harvest."
+        breadcrumbs={[
+          { label: 'Overview', to: '/farmer/dashboard' },
+          { label: 'Harvest Safety' },
+        ]}
+        title="Harvest Safety & PHI Verification"
+        description="Check mandatory Pre-Harvest Interval (PHI) waiting periods before updating or confirming harvest."
       />
 
-      {loading ? (
-        <div className="py-12 text-center text-agri-muted">Loading harvest tracking...</div>
-      ) : crops.length === 0 ? (
-        <EmptyState title="No crops registered" description="Register a crop cycle to manage harvest dates and PHI checks." />
+      {crops.length === 0 ? (
+        <EmptyState
+          title="No crops registered"
+          description="Register a crop cycle to manage harvest timing and PHI safety."
+          icon={Calendar}
+        />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Crop Selector List */}
-          <div className="bg-white rounded-2xl border border-agri-border p-5 shadow-xs space-y-2">
-            <h3 className="font-bold text-agri-dark text-sm mb-3">Active Crop Cycles</h3>
+          <div className="saas-card p-4 space-y-2 h-fit">
+            <h2 className="font-bold text-slate-900 text-sm px-1 mb-2">Crop Cycles</h2>
             {crops.map((c) => (
               <button
                 key={c.id}
+                type="button"
                 onClick={() => selectCrop(c)}
-                className={`w-full text-left p-3 rounded-xl border transition-all ${
+                className={`w-full text-left p-3.5 rounded-xl border transition-colors ${
                   selectedCrop?.crop_cycle_id === c.crop_cycle_id
-                    ? 'border-agri-primary bg-agri-surface/80 font-semibold'
-                    : 'border-agri-border hover:bg-agri-surface/30'
+                    ? 'border-emerald-700 bg-emerald-50/70'
+                    : 'border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm font-bold text-agri-dark">{c.crop_name}</span>
+                <div className="flex justify-between items-center mb-1 gap-2">
+                  <span className="text-sm font-bold text-slate-900 truncate">{c.crop_name}</span>
                   <StatusBadge status={c.crop_status} />
                 </div>
-                <p className="text-xs text-agri-muted">
-                  ID: {c.crop_cycle_id} &bull; Est. Harvest: {c.current_estimated_harvest_date || 'N/A'}
+                <p className="text-xs text-slate-500">
+                  {c.crop_cycle_id} &bull; Est: {c.current_estimated_harvest_date || 'Not set'}
                 </p>
               </button>
             ))}
           </div>
 
-          {/* Details & Update Form */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-5">
             {selectedCrop && (
               <>
-                <div className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-agri-border">
+                <div className="saas-card p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between pb-4 border-b border-slate-100 gap-2">
                     <div>
-                      <h3 className="font-bold text-agri-dark text-lg">{selectedCrop.crop_name}</h3>
-                      <p className="text-xs text-agri-muted">Crop Cycle: {selectedCrop.crop_cycle_id}</p>
+                      <h2 className="font-bold text-slate-900 text-lg">{selectedCrop.crop_name}</h2>
+                      <p className="text-xs text-slate-500 font-mono">{selectedCrop.crop_cycle_id}</p>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Clock className="w-4 h-4 text-agri-primary" />
-                      <span className="text-xs font-semibold text-agri-primary">
-                        Sown on: {selectedCrop.actual_sowing_date || 'Pending'}
-                      </span>
+                    <div className="flex items-center space-x-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200/70">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>Sown: {selectedCrop.actual_sowing_date || 'Pending'}</span>
                     </div>
                   </div>
 
-                  {/* PHI Notice Warning */}
                   {phiNotice && phiNotice.length > 0 && (
-                    <div className="p-4 rounded-xl bg-red-50 border border-red-300 text-xs text-red-900 space-y-2">
+                    <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-2">
                       <div className="flex items-center space-x-2 font-bold text-red-700">
-                        <AlertTriangle className="w-4 h-4" />
-                        <span>Pre-Harvest Interval (PHI) Violation Detected!</span>
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                        <span>Pre-Harvest Interval (PHI) Restriction Active</span>
                       </div>
                       <p>
-                        A proposed harvest on <strong>{newDate}</strong> violates verified chemical safety intervals:
+                        Harvesting on <strong>{newDate}</strong> falls within active chemical waiting periods:
                       </p>
                       {phiNotice.map((v: any, idx: number) => (
-                        <div key={idx} className="p-2 bg-white rounded border border-red-200">
-                          Product: <strong>{v.product_id}</strong> &bull; Applied: {v.application_date} &bull; Minimum Waiting Period: {v.phi_days} days.
-                          Earliest permissible harvest date: <strong>{v.earliest_safe_harvest}</strong>.
+                        <div key={idx} className="p-2.5 bg-white rounded-lg border border-red-200">
+                          {v.product_id} &bull; Applied {v.application_date} &bull; Wait {v.phi_days} days.
+                          Earliest safe harvest: <strong>{v.earliest_safe_harvest}</strong>.
                         </div>
                       ))}
                     </div>
                   )}
 
-                  {/* Date update form */}
-                  <form onSubmit={handleUpdateDate} className="space-y-3 text-xs pt-2">
-                    <h4 className="font-bold text-agri-dark text-sm">Update Estimated Harvest Date</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <form onSubmit={handleUpdateDate} className="space-y-3.5 text-xs">
+                    <h3 className="font-bold text-slate-900 text-sm">Update Estimated Harvest Date</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block font-semibold text-agri-text mb-1">New Harvest Date *</label>
+                        <label className="block font-semibold text-slate-700 mb-1">Harvest Date *</label>
                         <input
                           type="date"
                           required
                           value={newDate}
                           onChange={(e) => setNewDate(e.target.value)}
-                          className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                          className="saas-input"
                         />
                       </div>
                       <div>
-                        <label className="block font-semibold text-agri-text mb-1">Reason for Revision *</label>
+                        <label className="block font-semibold text-slate-700 mb-1">Reason *</label>
                         <input
                           type="text"
                           required
                           value={reason}
                           onChange={(e) => setReason(e.target.value)}
-                          placeholder="e.g. Favorable monsoon, early grain maturity"
-                          className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                          placeholder="e.g. Crop maturity inspection"
+                          className="saas-input"
                         />
                       </div>
                     </div>
 
-                    <button
-                      type="submit"
-                      className="px-4 py-2 bg-agri-primary text-white rounded-lg font-semibold hover:bg-agri-dark text-xs"
-                    >
-                      Verify PHI & Save Estimate
+                    <button type="submit" className="saas-btn-primary">
+                      Check PHI &amp; Save Date
                     </button>
                   </form>
 
-                  {/* Harvest Confirmation Section */}
                   {selectedCrop.crop_status === 'active' && (
-                    <div className="mt-6 pt-4 border-t border-agri-border bg-agri-surface p-4 rounded-xl">
-                      <h4 className="font-bold text-agri-dark text-sm mb-1">Official Harvest Confirmation</h4>
-                      <p className="text-xs text-agri-muted mb-3">
-                        When crops are physically harvested, confirm below to conclude this cycle and unlock market listing.
+                    <div className="pt-4 border-t border-slate-100 bg-slate-50/80 p-4 rounded-xl border border-slate-200/70">
+                      <h3 className="font-bold text-slate-900 text-sm mb-1">Confirm Harvest Completion</h3>
+                      <p className="text-xs text-slate-500 mb-3">
+                        Confirm harvest once all chemical waiting intervals have elapsed.
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3">
                         <input
@@ -208,34 +210,30 @@ export const FarmerHarvestView: React.FC = () => {
                           placeholder="Harvested Quantity (Quintals)"
                           value={harvestQuantity}
                           onChange={(e) => setHarvestQuantity(e.target.value)}
-                          className="px-3 py-2 border rounded-lg border-agri-border text-xs bg-white w-full sm:w-64"
+                          className="saas-input sm:w-60"
                         />
-                        <button
-                          onClick={handleConfirmHarvest}
-                          className="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-semibold hover:bg-emerald-800 flex items-center justify-center space-x-1"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Confirm Actual Harvest</span>
+                        <button type="button" onClick={handleConfirmHarvest} className="saas-btn-primary shrink-0">
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>Confirm Harvest</span>
                         </button>
                       </div>
                     </div>
                   )}
                 </div>
 
-                {/* Revision History */}
-                <div className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-                  <h4 className="font-bold text-agri-dark text-sm mb-3">Harvest Estimate Audit Trail</h4>
+                <div className="saas-card p-5">
+                  <h3 className="font-bold text-slate-900 text-sm mb-3">Date Revision History</h3>
                   {history.length === 0 ? (
-                    <p className="text-xs text-agri-muted">No date revisions on record.</p>
+                    <p className="text-xs text-slate-500">No harvest date updates recorded.</p>
                   ) : (
                     <div className="space-y-2">
                       {history.map((h, i) => (
-                        <div key={i} className="p-2.5 rounded-lg border border-agri-border text-xs flex justify-between">
+                        <div key={i} className="p-3 rounded-xl border border-slate-200/80 text-xs flex justify-between gap-2 bg-slate-50/50">
                           <div>
-                            <span className="font-bold text-agri-dark">{h.new_estimate}</span>
-                            <span className="text-agri-muted ml-2">Reason: {h.reason}</span>
+                            <span className="font-bold text-slate-900">{h.new_estimate}</span>
+                            <span className="text-slate-600 ml-2">{h.reason}</span>
                           </div>
-                          <span className="text-[11px] text-agri-muted">{new Date(h.created_at).toLocaleDateString()}</span>
+                          <span className="text-[11px] text-slate-400 shrink-0">{new Date(h.created_at).toLocaleDateString()}</span>
                         </div>
                       ))}
                     </div>
@@ -249,4 +247,3 @@ export const FarmerHarvestView: React.FC = () => {
     </div>
   );
 };
-

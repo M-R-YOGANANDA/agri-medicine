@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">एग्रीबॉट</string>
+    <string name="app_tagline">आपका खेत। आपकी भाषा। आपकी सूचनाएँ।</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">किसान लॉगिन</string>
+    <string name="login_subtitle">अपने किसान खाते से लॉगिन करें</string>
+    <string name="login_username_label">ईमेल या मोबाइल नंबर</string>
+    <string name="login_username_hint">अपना नंबर या ईमेल लिखें</string>
+    <string name="login_password_label">पासवर्ड</string>
+    <string name="login_password_hint">अपना पासवर्ड लिखें</string>
+    <string name="login_select_language">अपनी भाषा चुनें</string>
+    <string name="login_button">लॉगिन करें</string>
+    <string name="login_loading">लॉगिन हो रहा है…</string>
+    <string name="login_error_empty">कृपया अपना नंबर और पासवर्ड भरें।</string>
+    <string name="login_error_invalid">नंबर, ईमेल या पासवर्ड गलत है। कृपया दोबारा जाँचें।</string>
+    <string name="login_error_network">इंटरनेट चालू नहीं है। लॉगिन करने के लिए इंटरनेट जोड़ें।</string>
+    <string name="login_error_server">सर्वर से संपर्क नहीं हो सका। जाँचें कि बैकएंड सर्वर चालू है।</string>
+    <string name="login_error_timeout">सर्वर से जवाब आने में समय समाप्त हो गया। फिर से कोशिश करें।</string>
+    <string name="login_error_bad_request">अमान्य अनुरोध (400)। कृपया अपना नंबर या ईमेल जाँचें।</string>
+    <string name="login_error_forbidden">अनुमति अस्वीकृत (403)। ग्राहक सेवा से संपर्क करें।</string>
+    <string name="login_error_not_found">लॉगिन मार्ग नहीं मिला (404)। सर्वर पता जाँचें।</string>
+    <string name="login_error_validation">डेटा सत्यापन विफल (422)। कृपया विवरण सही से भरें।</string>
+    <string name="login_error_backend">सर्वर त्रुटि (500)। थोड़ी देर बाद फिर प्रयास करें।</string>
+    <string name="login_error_json_parse">सर्वर जवाब पढ़ने में त्रुटि। ऐप या बैकएंड जाँचें।</string>
+    <string name="login_error_inactive">आपका खाता सक्रिय नहीं है। ग्राहक सेवा पर कॉल करें।</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_greeting">नमस्ते, किसान भाई</string>
+    <string name="dashboard_greeting_named">नमस्ते, %1$s</string>
+    <string name="dashboard_active_alerts_count">%1$d ज़रूरी सूचनाएँ</string>
+    <string name="dashboard_no_active_alerts">सब ठीक है। अभी कोई नई चेतावनी नहीं है।</string>
+    <string name="dashboard_no_alerts_sub">नई सलाह आने पर एग्रीबॉट खुद बोलकर जानकारी देगा।</string>
+    <string name="dashboard_offline_banner">फ़ोन ऑफ़लाइन है। पुरानी सूचनाएँ दिख रही हैं। इंटरनेट आने पर अपडेट होंगी।</string>
+    <string name="dashboard_session_expired">लॉगिन समय समाप्त हो गया। कृपया फिर से लॉगिन करें।</string>
+    <string name="dashboard_logout">बाहर निकलें</string>
+    <string name="dashboard_refresh">ताज़ा करें</string>
+    <string name="dashboard_pending_sync">ऑफ़लाइन सहेजा गया · बाद में सिंक होगा</string>
+    <string name="dashboard_acknowledged_badge">सुन लिया</string>
+    <string name="dashboard_ack_button">सुन लिया</string>
+    <string name="dashboard_listen_button">फिर सुनें</string>
+    <string name="dashboard_crop_field_label">%1$s · %2$s</string>
+    <string name="dashboard_crop_only_label">फसल: %1$s</string>
+    <string name="dashboard_field_only_label">खेत: %1$s</string>
+
+    <!-- TTS Status & Permissions -->
+    <string name="tts_missing_banner">इस फ़ोन में %1$s की आवाज़ उपलब्ध नहीं है। सूचनाएँ स्क्रीन पर दिखेंगी।</string>
+    <string name="tts_install_button">आवाज़ जोड़ें</string>
+    <string name="notification_permission_banner">समय पर सूचना सुनने के लिए नोटिफिकेशन की अनुमति दें।</string>
+    <string name="notification_allow_button">अनुमति दें</string>
+
+    <!-- Contact Actions -->
+    <string name="contact_customer_care">ग्राहक सेवा</string>
+    <string name="contact_immediate_help">तुरंत सहायता</string>
+    <string name="contact_unavailable">नंबर उपलब्ध नहीं है</string>
+    <string name="contact_dialer_error">इस फ़ोन में कॉल करने वाला ऐप नहीं मिला।</string>
+
+    <!-- Automatic Backend Discovery & Reconnection -->
+    <string name="conn_searching">वाई-फ़ाई पर कृषि सर्वर खोजा जा रहा है…</string>
+    <string name="conn_server_found">सर्वर मिल गया। कनेक्शन की जाँच हो रही है…</string>
+    <string name="conn_connecting">कृषि सर्वर से जुड़ रहा है…</string>
+    <string name="conn_connected">कृषि सर्वर से जुड़ा हुआ है</string>
+    <string name="conn_reconnecting">नेटवर्क बदल गया है। फिर से जुड़ रहा है…</string>
+    <string name="conn_unavailable_no_wifi">वाई-फ़ाई या नेटवर्क बंद है। उसी वाई-फ़ाई से जुड़ें जिस पर लैपटॉप है।</string>
+    <string name="conn_unavailable_not_found">इस वाई-फ़ाई पर सर्वर नहीं मिला। जाँचें कि लैपटॉप पर start_agribot_backend.bat चल रहा है।</string>
+    <string name="conn_unavailable_blocked">सर्वर मिला, लेकिन पोर्ट 3001 ब्लॉक है। विंडोज़ फ़ायरवॉल या राउटर आइसोलेशन जाँचें।</string>
+    <string name="conn_unavailable_mismatch">नेटवर्क पर मिला सर्वर एग्रीबॉट बैकएंड नहीं है।</string>
+    <string name="conn_retry_button">फिर खोजें</string>
+    <string name="conn_manual_toggle">समस्या निवारण: सर्वर पता लिखें</string>
+    <string name="conn_manual_hint">जैसे: http://192.168.1.5:3001</string>
+    <string name="conn_manual_connect">जोड़ें</string>
+    <string name="conn_manual_invalid">कृपया सही http/https पता लिखें।</string>
+
+    <!-- Priority Labels -->
+    <string name="priority_critical">अति आवश्यक रोक</string>
+    <string name="priority_warning">चेतावनी</string>
+    <string name="priority_advisory">अच्छा समय</string>
+    <string name="priority_info">जानकारी</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_critical_name">अति आवश्यक खेती चेतावनियाँ</string>
+    <string name="channel_critical_desc">कटाई रोक और ज़रूरी फसल सुरक्षा संदेश</string>
+    <string name="channel_warning_name">मौसम और छिड़काव चेतावनी</string>
+    <string name="channel_warning_desc">बारिश, हवा और दवा छिड़काव की जानकारी</string>
+    <string name="channel_advisory_name">खेती सलाह और लैब रिपोर्ट</string>
+    <string name="channel_advisory_desc">कटाई समय, मिट्टी जाँच और रिपोर्ट की सूचना</string>
+
+    <!-- 16 Agricultural Alerts: Titles -->
+    <string name="alert_title_spraying_suitable">छिड़काव के लिए सही समय</string>
+    <string name="alert_title_avoid_spraying">अभी छिड़काव न करें</string>
+    <string name="alert_title_heavy_rainfall">तेज़ बारिश की चेतावनी</string>
+    <string name="alert_title_high_temperature">तेज़ गर्मी की चेतावनी</string>
+    <string name="alert_title_pesticide_reminder">कीटनाशक छिड़काव की याद</string>
+    <string name="alert_title_fertilizer_reminder">खाद डालने की याद</string>
+    <string name="alert_title_purchase_requirement">दवा खरीद दर्ज करना ज़रूरी</string>
+    <string name="alert_title_purchase_hold">खरीद की जाँच बाकी है</string>
+    <string name="alert_title_phi_restriction">अभी कटाई मना है</string>
+    <string name="alert_title_phi_completed">इंतज़ार का समय पूरा हुआ</string>
+    <string name="alert_title_harvest_approaching">कटाई की तारीख पास है</string>
+    <string name="alert_title_harvesting_suitable">कटाई के लिए अच्छा समय</string>
+    <string name="alert_title_rain_during_harvest">कटाई के समय बारिश संभव</string>
+    <string name="alert_title_disease_pest_risk">फसल की जाँच करें</string>
+    <string name="alert_title_soil_testing">मिट्टी जाँच की याद</string>
+    <string name="alert_title_favorable_price">फसल का अच्छा दाम</string>
+    <string name="alert_title_lab_report">लैब रिपोर्ट तैयार है</string>
+
+    <!-- 16 Agricultural Alerts: Short Messages -->
+    <string name="alert_msg_spraying_suitable">मौसम शांत है। छिड़काव से पहले बोतल के लेबल के निर्देश पढ़ें।</string>
+    <string name="alert_msg_avoid_spraying">बारिश या तेज़ हवा के कारण अभी छिड़काव न करें।</string>
+    <string name="alert_msg_heavy_rainfall">आपके क्षेत्र में भारी बारिश हो सकती है। फसल बचाएँ, छिड़काव रोकें।</string>
+    <string name="alert_msg_high_temperature">तापमान बहुत अधिक है। लेबल अनुमति दे तो केवल सुबह या शाम उपयोग करें।</string>
+    <string name="alert_msg_pesticide_reminder">तय कीटनाशक छिड़काव का समय पास है। लेबल निर्देशों का पालन करें।</string>
+    <string name="alert_msg_fertilizer_reminder">आपकी फसल में खाद डालने का तय समय नजदीक है।</string>
+    <string name="alert_msg_purchase_requirement">इस्तेमाल से पहले मान्यता प्राप्त दुकान की खरीद दर्ज करें।</string>
+    <string name="alert_msg_purchase_hold">खरीद की जाँच बाकी है। मंजूरी मिलने तक उपयोग न करें।</string>
+    <string name="alert_msg_phi_restriction">अभी फसल न काटें। दवा के बाद इंतज़ार के दिन पूरे नहीं हुए हैं।</string>
+    <string name="alert_msg_phi_completed">दवा के बाद का इंतज़ार पूरा हुआ। बेचने से पहले अन्य जाँच व नियम भी देखें।</string>
+    <string name="alert_msg_harvest_approaching">कटाई की तारीख पास आ रही है। फसल पकने और सुरक्षा दिनों की जाँच करें।</string>
+    <string name="alert_msg_harvesting_suitable">कटाई के लिए मौसम अनुकूल है। पहले फसल और सुरक्षा नियम जाँच लें।</string>
+    <string name="alert_msg_rain_during_harvest">कटाई के दिनों में बारिश की संभावना है। कटाई योजना की समीक्षा करें।</string>
+    <string name="alert_msg_disease_pest_risk">पत्तों और तनों में कीट या रोग के लक्षण ध्यान से देखें।</string>
+    <string name="alert_msg_soil_testing">मिट्टी जाँच का समय पास है। जाँच के लिए मिट्टी का नमूना तैयार करें।</string>
+    <string name="alert_msg_favorable_price">बाज़ार में आपकी फसल का भाव तय लक्ष्य तक पहुँच गया है।</string>
+    <string name="alert_msg_lab_report">आपकी फसल की लैब रिपोर्ट तैयार है। बेचने से पहले आधिकारिक मंजूरी जाँचें।</string>
+
+    <!-- Enhanced UI Section & Status Copy -->
+    <string name="login_welcome_badge">किसान ध्वनि चेतावनी पोर्टल</string>
+    <string name="dashboard_alerts_section">कृषि चेतावनियाँ</string>
+    <string name="dashboard_assistance_section">सहायता एवं संपर्क</string>
+    <string name="dashboard_syncing_alerts">कृषि सूचनाएँ जाँची जा रही हैं…</string>
+    <string name="dashboard_voice_speaking">बोलकर बता रहा है…</string>
+    <string name="dashboard_online_status">ऑनलाइन</string>
+    <string name="dashboard_offline_status">ऑफ़लाइन</string>
+    <string name="contact_tap_to_call">कॉल करने के लिए दबाएँ</string>
+</resources>

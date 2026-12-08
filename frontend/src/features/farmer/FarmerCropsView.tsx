@@ -3,13 +3,15 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { Sprout, Plus, Calendar, CheckCircle } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { Sprout, Plus, CheckCircle, X, ShieldAlert } from 'lucide-react';
 
 export const FarmerCropsView: React.FC = () => {
   const [crops, setCrops] = useState<any[]>([]);
   const [fields, setFields] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const [newCrop, setNewCrop] = useState({
     field_id: '',
@@ -28,9 +30,10 @@ export const FarmerCropsView: React.FC = () => {
         api.get('/fields'),
       ]);
       setCrops(cropsRes.data.data || []);
-      setFields(fieldsRes.data.data || []);
-      if (fieldsRes.data.data?.length > 0) {
-        setNewCrop((prev) => ({ ...prev, field_id: fieldsRes.data.data[0].id }));
+      const f = fieldsRes.data.data || [];
+      setFields(f);
+      if (f.length > 0) {
+        setNewCrop((prev) => ({ ...prev, field_id: f[0].id }));
       }
     } catch (err) {
       console.error(err);
@@ -45,6 +48,7 @@ export const FarmerCropsView: React.FC = () => {
 
   const handleCreateCrop = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
     try {
       await api.post('/crop-cycles', {
         ...newCrop,
@@ -53,7 +57,7 @@ export const FarmerCropsView: React.FC = () => {
       setShowAddModal(false);
       fetchData();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error registering crop cycle');
+      setFormError(err.response?.data?.error?.message || 'Error registering crop cycle');
     }
   };
 
@@ -70,82 +74,101 @@ export const FarmerCropsView: React.FC = () => {
     }
   };
 
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Crop Cycles & Cultivation Management"
-        description="Track each distinct crop cycle from seed sowing to harvest. Application histories are strictly segregated per cycle."
+        breadcrumbs={[
+          { label: 'Overview', to: '/farmer/dashboard' },
+          { label: 'Crop Details' },
+        ]}
+        title="Crop Details"
+        description="Track each crop cycle from sowing confirmation through harvest."
         action={
           <button
-            onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-agri-primary text-white text-xs font-semibold rounded-lg hover:bg-agri-dark shadow-xs"
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setShowAddModal(true);
+            }}
+            className="saas-btn-primary"
           >
             <Plus className="w-4 h-4" />
-            <span>New Crop Cycle</span>
+            <span>Add Crop Cycle</span>
           </button>
         }
       />
 
-      {loading ? (
-        <div className="py-12 text-center text-agri-muted">Loading crop cycles...</div>
-      ) : crops.length === 0 ? (
+      {crops.length === 0 ? (
         <EmptyState
-          title="No crop cycles active"
-          description="Register your crop planting season for an approved field parcel."
+          title="No crop cycles added"
+          description="Register a crop cycle against an approved field parcel."
+          icon={Sprout}
           action={
             <button
-              onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-agri-primary text-white rounded-lg text-xs font-semibold"
+              type="button"
+              onClick={() => {
+                setFormError('');
+                setShowAddModal(true);
+              }}
+              className="saas-btn-primary"
             >
-              Start New Crop Cycle
+              <Plus className="w-4 h-4" />
+              <span>Add Crop Cycle</span>
             </button>
           }
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {crops.map((c) => (
-            <div key={c.id} className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs flex flex-col justify-between">
+            <div key={c.id} className="saas-card p-5 flex flex-col justify-between hover:shadow-card-hover transition-shadow">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-2">
-                    <Sprout className="w-4 h-4 text-agri-primary" />
-                    <span className="font-bold text-agri-dark text-base">{c.crop_name}</span>
+                <div className="flex items-center justify-between mb-4 gap-2">
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+                      <Sprout className="w-4 h-4" />
+                    </div>
+                    <span className="font-bold text-slate-900 text-base truncate">{c.crop_name}</span>
                   </div>
                   <StatusBadge status={c.crop_status} />
                 </div>
 
-                <div className="space-y-2 text-xs py-3 border-y border-agri-border text-agri-text">
+                <div className="space-y-2.5 text-xs py-3.5 border-y border-slate-100">
                   <div className="flex justify-between">
-                    <span className="text-agri-muted">Variety:</span>
-                    <span className="font-medium">{c.crop_variety || 'Standard'}</span>
+                    <span className="text-slate-500">Variety</span>
+                    <span className="font-medium text-slate-800">{c.crop_variety || 'Standard'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-agri-muted">Active Cultivated Area:</span>
-                    <span className="font-bold text-agri-primary">{c.current_active_area} {c.area_unit}</span>
+                    <span className="text-slate-500">Active Area</span>
+                    <span className="font-bold text-emerald-800">{c.current_active_area} {c.area_unit}</span>
                   </div>
                   {c.failed_area > 0 && (
                     <div className="flex justify-between text-red-700">
-                      <span>Reported Failed Area:</span>
+                      <span>Crop Loss Area</span>
                       <span className="font-bold">{c.failed_area} {c.area_unit}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-agri-muted">Sowing Date:</span>
-                    <span>{c.actual_sowing_date || 'Planned: ' + c.intended_planting_date}</span>
+                    <span className="text-slate-500">Sowing Date</span>
+                    <span className="text-slate-700">{c.actual_sowing_date || `Planned: ${c.intended_planting_date}`}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-agri-muted">Estimated Harvest:</span>
-                    <span className="font-semibold">{c.current_estimated_harvest_date || 'Not set'}</span>
+                    <span className="text-slate-500">Est. Harvest</span>
+                    <span className="font-semibold text-slate-800">{c.current_estimated_harvest_date || 'Not set'}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-2 flex items-center justify-between text-xs">
-                <span className="text-agri-muted font-mono">{c.crop_cycle_id}</span>
+              <div className="mt-4 flex items-center justify-between text-xs gap-2">
+                <span className="text-slate-400 font-mono truncate">{c.crop_cycle_id}</span>
                 {c.crop_status === 'planned' && (
                   <button
+                    type="button"
                     onClick={() => confirmSowing(c.crop_cycle_id)}
-                    className="inline-flex items-center space-x-1 px-2.5 py-1 bg-emerald-100 text-agri-primary rounded font-semibold hover:bg-emerald-200"
+                    className="inline-flex items-center space-x-1 px-2.5 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg font-semibold hover:bg-emerald-100 shrink-0"
                   >
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span>Confirm Sowing</span>
@@ -157,23 +180,33 @@ export const FarmerCropsView: React.FC = () => {
         </div>
       )}
 
-      {/* Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-4">Register New Crop Growing Cycle</h3>
-            <form onSubmit={handleCreateCrop} className="space-y-3 text-xs">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-bold text-slate-900">Add Crop Cycle</h3>
+              <button type="button" onClick={() => setShowAddModal(false)} className="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {formError && (
+              <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 shrink-0" />
+                <span>{formError}</span>
+              </div>
+            )}
+            <form onSubmit={handleCreateCrop} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Target Field *</label>
+                <label className="block font-semibold text-slate-700 mb-1">Field *</label>
                 <select
                   required
                   value={newCrop.field_id}
                   onChange={(e) => setNewCrop({ ...newCrop, field_id: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  className="saas-input"
                 >
                   {fields.map((f) => (
                     <option key={f.id} value={f.id}>
-                      {f.field_name} ({f.approved_active_area} {f.area_unit} active)
+                      {f.field_name} ({f.approved_active_area} {f.area_unit})
                     </option>
                   ))}
                 </select>
@@ -181,31 +214,31 @@ export const FarmerCropsView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Crop Name *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Crop Name *</label>
                   <input
                     type="text"
                     required
                     value={newCrop.crop_name}
                     onChange={(e) => setNewCrop({ ...newCrop, crop_name: e.target.value })}
-                    placeholder="e.g. Paddy, Tomato"
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    placeholder="e.g. Paddy, Maize"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Variety</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Variety</label>
                   <input
                     type="text"
                     value={newCrop.crop_variety}
                     onChange={(e) => setNewCrop({ ...newCrop, crop_variety: e.target.value })}
-                    placeholder="e.g. Basmati B-370"
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    placeholder="Optional"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Planted Area *</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Planted Area *</label>
                   <input
                     type="number"
                     step="0.01"
@@ -213,15 +246,15 @@ export const FarmerCropsView: React.FC = () => {
                     value={newCrop.original_planted_area}
                     onChange={(e) => setNewCrop({ ...newCrop, original_planted_area: e.target.value })}
                     placeholder="5.0"
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Area Unit</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Unit</label>
                   <select
                     value={newCrop.area_unit}
                     onChange={(e) => setNewCrop({ ...newCrop, area_unit: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   >
                     <option value="acres">Acres</option>
                     <option value="hectares">Hectares</option>
@@ -231,39 +264,32 @@ export const FarmerCropsView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Intended Planting Date</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Planting Date</label>
                   <input
                     type="date"
                     required
                     value={newCrop.intended_planting_date}
                     onChange={(e) => setNewCrop({ ...newCrop, intended_planting_date: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-agri-text mb-1">Est. Harvest Date</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Est. Harvest Date</label>
                   <input
                     type="date"
                     value={newCrop.original_estimated_harvest_date}
                     onChange={(e) => setNewCrop({ ...newCrop, original_estimated_harvest_date: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
-              <div className="flex space-x-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
-                >
+              <div className="flex gap-2.5 pt-3">
+                <button type="button" onClick={() => setShowAddModal(false)} className="saas-btn-secondary flex-1">
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 bg-agri-primary text-white rounded-lg hover:bg-agri-dark font-semibold"
-                >
-                  Register Cycle
+                <button type="submit" className="saas-btn-primary flex-1">
+                  Save Crop Cycle
                 </button>
               </div>
             </form>
@@ -273,4 +299,3 @@ export const FarmerCropsView: React.FC = () => {
     </div>
   );
 };
-

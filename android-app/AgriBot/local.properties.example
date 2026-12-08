@@ -1,0 +1,12 @@
+## Copy this file to local.properties (do not commit local.properties with personal machine paths or IPs)
+
+## Path to Android SDK (Windows example: C\:\\Users\\<USER>\\AppData\\Local\\Android\\Sdk)
+sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+
+## Optional Mode A (Local Development): Override base URL for Express API Gateway or FastAPI backend
+## Android Emulator host loopback is http://10.0.2.2:3001/ (Express Gateway) or http://10.0.2.2:8000/ (FastAPI direct)
+## Physical phone on same Wi-Fi network: http://<YOUR_COMPUTER_LAN_IP>:3001/
+agribot.devBaseUrl=http://10.0.2.2:3001/
+
+## Production Mode B (HTTPS only)
+agribot.prodBaseUrl=https://api.example.com/

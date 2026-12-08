@@ -3,21 +3,29 @@ import { api } from '../../services/api';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { ShieldCheck, Check, X, AlertCircle } from 'lucide-react';
+import { DashboardSkeleton } from '../../components/ui/LoadingSkeleton';
+import { UserCheck, Search, X } from 'lucide-react';
 
 export const AdminVerificationsView: React.FC = () => {
   const [farmers, setFarmers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
   const [selectedFarmer, setSelectedFarmer] = useState<any>(null);
   const [decision, setDecision] = useState('approved');
-  const [reason, setReason] = useState('Land documents and RTC records verified against state land registry.');
+  const [reason, setReason] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const fetchFarmers = async () => {
+    setLoading(true);
     try {
-      const res = await api.get('/farmers');
-      setFarmers(res.data.data || []);
+      const res = await api.get('/farmers?page_size=100');
+      const list = Array.isArray(res.data) ? res.data : res.data?.data || [];
+      setFarmers(list);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to load farmer directory', err);
     } finally {
       setLoading(false);
     }
@@ -27,58 +35,149 @@ export const AdminVerificationsView: React.FC = () => {
     fetchFarmers();
   }, []);
 
-  const handleVerify = async (e: React.FormEvent) => {
+  const openReviewModal = (farmer: any) => {
+    setSelectedFarmer(farmer);
+    setDecision('approved');
+    setReason('');
+    setErrorMsg('');
+  };
+
+  const handleSubmitDecision = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFarmer) return;
+    setErrorMsg('');
+    setSubmitting(true);
     try {
-      await api.post(`/farmers/${selectedFarmer.farmer_id}/verify?decision=${decision}&reason=${encodeURIComponent(reason)}`);
-      alert(`Farmer ${selectedFarmer.farmer_id} verification updated to ${decision}!`);
+      const farmerId = selectedFarmer.farmer_id || selectedFarmer._id;
+      await api.post(`/farmers/${farmerId}/verify`, null, {
+        params: { decision, reason: reason || undefined },
+      });
       setSelectedFarmer(null);
-      fetchFarmers();
+      await fetchFarmers();
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Error processing verification');
+      setErrorMsg(err.response?.data?.detail || 'Failed to record verification decision.');
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  const filteredFarmers = farmers.filter((f) => {
+    if (statusFilter === 'needs_review') {
+      if (!['pending', 'submitted', 'additional_info_required'].includes(f.verification_status)) {
+        return false;
+      }
+    } else if (statusFilter !== 'all' && f.verification_status !== statusFilter) {
+      return false;
+    }
+
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      String(f.name || '').toLowerCase().includes(q) ||
+      String(f.farmer_id || '').toLowerCase().includes(q) ||
+      String(f.village || '').toLowerCase().includes(q) ||
+      String(f.district || '').toLowerCase().includes(q) ||
+      String(f.phone || '').toLowerCase().includes(q)
+    );
+  });
+
+  if (loading) {
+    return <DashboardSkeleton />;
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Farmer Document & Land Record Verifications"
-        description="Verify uploaded land records (RTC/Pahani). Only approved farmers are authorized to register active field parcels and purchase controlled chemicals."
+        breadcrumbs={[
+          { label: 'Administration', to: '/admin/dashboard' },
+          { label: 'Farmer Verifications' },
+        ]}
+        title="Farmer KYC & Eligibility Verification"
+        description="Approve, request clarification, or suspend farmer registrations prior to regulated input purchases."
       />
 
-      <div className="bg-white rounded-2xl border border-agri-border p-6 shadow-xs">
-        {loading ? (
-          <div className="py-8 text-center text-agri-muted">Loading verification submissions...</div>
-        ) : farmers.length === 0 ? (
-          <EmptyState title="No verification cases" description="Farmer registrations awaiting approval will appear here." />
-        ) : (
+      {/* Filter & Search Bar */}
+      <div className="saas-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'all', label: 'All Farmers' },
+            { id: 'needs_review', label: 'Needs Review' },
+            { id: 'approved', label: 'Approved' },
+            { id: 'rejected', label: 'Rejected' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                statusFilter === tab.id
+                  ? 'bg-emerald-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full lg:w-72">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search name, ID, district..."
+            className="saas-input pl-10"
+          />
+        </div>
+      </div>
+
+      {filteredFarmers.length === 0 ? (
+        <EmptyState
+          icon={UserCheck}
+          title="No farmer applications found"
+          description="No registered farmer accounts match your verification status filter."
+        />
+      ) : (
+        <div className="saas-card overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-agri-surface text-agri-muted uppercase text-[11px] font-semibold border-b border-agri-border">
-                <tr>
-                  <th className="py-3 px-4">Farmer ID</th>
-                  <th className="py-3 px-4">Village</th>
-                  <th className="py-3 px-4">District</th>
-                  <th className="py-3 px-4">State</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Review</th>
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="saas-table-head">
+                  <th className="py-3.5 px-5">Farmer Name &amp; ID</th>
+                  <th className="py-3.5 px-5">Village / District</th>
+                  <th className="py-3.5 px-5">Phone</th>
+                  <th className="py-3.5 px-5">Language</th>
+                  <th className="py-3.5 px-5">Verification</th>
+                  <th className="py-3.5 px-5 text-right">Decision</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-agri-border">
-                {farmers.map((f) => (
-                  <tr key={f.id} className="hover:bg-agri-surface/40">
-                    <td className="py-3 px-4 font-bold text-agri-dark">{f.farmer_id}</td>
-                    <td className="py-3 px-4">{f.village}</td>
-                    <td className="py-3 px-4">{f.district}</td>
-                    <td className="py-3 px-4">{f.state}</td>
-                    <td className="py-3 px-4"><StatusBadge status={f.verification_status} /></td>
-                    <td className="py-3 px-4 text-right">
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filteredFarmers.map((f) => (
+                  <tr key={f.farmer_id || f._id} className="hover:bg-slate-50/70">
+                    <td className="py-3.5 px-5">
+                      <div className="font-semibold text-slate-900">{f.name}</div>
+                      <div className="text-[11px] font-mono text-slate-400">{f.farmer_id}</div>
+                    </td>
+                    <td className="py-3.5 px-5 text-xs text-slate-600">
+                      {[f.village, f.district, f.state].filter(Boolean).join(', ') || '—'}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs font-mono text-slate-600">
+                      {f.phone || '—'}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs uppercase text-slate-600 font-semibold">
+                      {f.preferred_language || 'en'}
+                    </td>
+                    <td className="py-3.5 px-5">
+                      <StatusBadge status={f.verification_status || 'pending'} />
+                    </td>
+                    <td className="py-3.5 px-5 text-right">
                       <button
-                        onClick={() => setSelectedFarmer(f)}
-                        className="px-3 py-1 bg-emerald-50 text-agri-primary border border-emerald-300 rounded text-xs font-semibold hover:bg-emerald-100"
+                        type="button"
+                        onClick={() => openReviewModal(f)}
+                        className="saas-btn-secondary py-1.5 px-3 text-xs"
                       >
-                        Examine & Verify
+                        Review KYC
                       </button>
                     </td>
                   </tr>
@@ -86,57 +185,75 @@ export const AdminVerificationsView: React.FC = () => {
               </tbody>
             </table>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Verification Modal */}
+      {/* KYC Decision Modal */}
       {selectedFarmer && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-agri-border shadow-xl">
-            <h3 className="text-base font-bold text-agri-dark mb-2">Examine Farmer: {selectedFarmer.farmer_id}</h3>
-            <p className="text-xs text-agri-muted mb-4">
-              Address: {selectedFarmer.address}, {selectedFarmer.village}, {selectedFarmer.district}, {selectedFarmer.state}
-            </p>
-
-            <form onSubmit={handleVerify} className="space-y-3 text-xs">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200 shadow-xl">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Verification Decision *</label>
+                <h2 className="text-lg font-bold text-slate-900">Farmer Verification Decision</h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {selectedFarmer.name} ({selectedFarmer.farmer_id})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedFarmer(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {errorMsg && (
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmitDecision} className="space-y-4 mt-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Verification Decision
+                </label>
                 <select
                   value={decision}
                   onChange={(e) => setDecision(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
+                  className="saas-input"
                 >
-                  <option value="approved">Approve Farmer Verification</option>
-                  <option value="rejected">Reject (Invalid/Mismatched Documents)</option>
-                  <option value="additional_info_required">Request Additional Information</option>
-                  <option value="suspended">Suspend Account</option>
+                  <option value="approved">Approve Farmer Account</option>
+                  <option value="additional_info_required">Request Additional Documents</option>
+                  <option value="rejected">Reject Registration</option>
+                  <option value="suspended">Suspend Farmer Account</option>
                 </select>
               </div>
 
               <div>
-                <label className="block font-semibold text-agri-text mb-1">Official Decision Reason *</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Audit Note / Reason sent to Farmer
+                </label>
                 <textarea
-                  required
                   rows={3}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg border-agri-border text-sm"
-                ></textarea>
+                  placeholder="Optional note explaining approval or missing land documents..."
+                  className="saas-input"
+                />
               </div>
 
-              <div className="flex space-x-2 pt-3">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setSelectedFarmer(null)}
-                  className="flex-1 py-2 border border-agri-border rounded-lg text-agri-muted hover:bg-agri-surface font-semibold"
+                  className="saas-btn-secondary"
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2 bg-agri-primary text-white rounded-lg hover:bg-agri-dark font-semibold"
-                >
-                  Confirm Decision
+                <button type="submit" disabled={submitting} className="saas-btn-primary">
+                  {submitting ? 'Recording...' : 'Confirm Decision'}
                 </button>
               </div>
             </form>
@@ -146,4 +263,3 @@ export const AdminVerificationsView: React.FC = () => {
     </div>
   );
 };
-
