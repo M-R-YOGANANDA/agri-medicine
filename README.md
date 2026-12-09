@@ -115,3 +115,12 @@ Detailed architecture specifications, schema tables, and API references are avai
 - [Setup and Configuration Guide](./docs/setup-guide.md)
 - [Security & Compliance Guide](./docs/security.md)
 
+
+
+
+Login credentials:
+  Admin       : admin@agri.local    / Admin@123456
+  Staff       : staff@agri.local    / Staff@123456
+  Laboratory  : lab@agri.local      / Lab@123456
+  Farmer      : farmer@agri.local   / Farmer@123456
+  Shopkeeper  : shop@agri.local     / Shop@123456
